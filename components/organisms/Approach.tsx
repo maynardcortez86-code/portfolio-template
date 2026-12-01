@@ -12,7 +12,7 @@ const steps = [
   {
     n: "03",
     title: "Automate",
-    text: "Build the repeatable parts of the workflow in n8n.",
+    text: "Build the repeatable parts in n8n, Zapier or Make, and find leads with Apollo and Google Maps.",
   },
   {
     n: "04",
