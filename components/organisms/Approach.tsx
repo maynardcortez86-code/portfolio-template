@@ -23,16 +23,16 @@ const steps = [
 
 export default function Approach() {
   return (
-    <div id="Approach" className="grid-dark bg-black px-4 py-14 md:py-32">
-      <h2 className="!text-white">How I work</h2>
+    <div id="Approach" className="border-y border-gray bg-[#0A0B0D] px-4 py-14 md:py-32">
+      <h2>How I work</h2>
       <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
         {steps.map((s) => (
-          <div key={s.n} className="border-t border-white/30 pt-4">
-            <p className="text-sm uppercase !text-orange">{s.n}</p>
-            <p className="pb-2 pt-3 text-3xl font-medium !text-white">
+          <div key={s.n} className="border-t border-gray pt-4">
+            <p className="text-sm uppercase text-accent">{s.n}</p>
+            <p className="pb-2 pt-3 text-3xl font-medium">
               {s.title}
             </p>
-            <p className="text-base !text-white/80">{s.text}</p>
+            <p className="text-base text-muted">{s.text}</p>
           </div>
         ))}
       </div>
