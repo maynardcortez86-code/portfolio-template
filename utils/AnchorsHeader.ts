@@ -1,18 +1,6 @@
 export const anchors = [
-  {
-    href: "/#About",
-    text: "About",
-  },
-  {
-    href: "/#Projects",
-    text: "Projects",
-  },
-  {
-    href: "/#Contact",
-    text: "Contact",
-  },
-  {
-    href: "/#",
-    text: "Resume",
-  },
+  { href: "/#Work", text: "Work" },
+  { href: "/#About", text: "About" },
+  { href: "/#Approach", text: "Approach" },
+  { href: "/#Contact", text: "Contact" },
 ];
