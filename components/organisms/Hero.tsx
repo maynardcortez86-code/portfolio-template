@@ -3,7 +3,6 @@ import Container from "../atoms/Container";
 export default function Hero() {
   return (
     <Container id={"Home"}>
-      <div aria-hidden className="ruler mb-12" />
       <div className="grid items-center gap-12 lg:grid-cols-2">
         <div>
           <h1 className="text-[44px] leading-[1.02] tracking-tight md:text-[64px] lg:text-[80px]">
@@ -19,7 +18,7 @@ export default function Hero() {
           <div className="mt-10 flex flex-wrap gap-4">
             <a
               href="/#Work"
-              className="rounded-sm bg-orange px-6 py-3 text-base font-medium text-black no-underline"
+              className="rounded-sm bg-orange px-6 py-3 text-base font-medium text-white no-underline"
             >
               See selected work
             </a>
@@ -33,7 +32,7 @@ export default function Hero() {
         </div>
         <div className="flex justify-center lg:justify-end">
           <img
-            src="/brand/lockup-light.svg"
+            src="/brand/lockup-dark.svg"
             alt="Maynard Cortez. Video editing and AI automation."
             className="w-full max-w-[520px]"
           />
