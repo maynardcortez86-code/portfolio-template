@@ -1,16 +1,23 @@
 import ContactLinks from "../molecules/ContactLinks";
 import Container from "../atoms/Container";
 import Socials from "../molecules/Socials";
+import { contact, socials } from "@/utils/ContactSocials";
 
 export default function Contact() {
+  const hasDetails = contact.email || contact.tel || socials.length > 0;
   return (
     <Container id="Contact">
-      <h2>Let's get in touch and work together.</h2>
-      <div className="lg:flex justify-between items-end">
-        {/* Ctrl + Click on the component to open up the component file. */}
-        <ContactLinks/>
-        <Socials/>
-      </div>
+      <h2 className="text-5xl md:text-7xl">
+        Let&apos;s <span className="font-serif italic text-accent">talk.</span>
+      </h2>
+      {hasDetails ? (
+        <div className="items-end justify-between lg:flex">
+          <ContactLinks />
+          <Socials />
+        </div>
+      ) : (
+        <p className="text-lg text-muted">Contact details coming soon.</p>
+      )}
     </Container>
   );
 }
