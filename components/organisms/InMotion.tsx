@@ -3,8 +3,6 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import Container from "../atoms/Container";
 
-const VIDEO_ID = "4XRQq_E2j2o";
-
 const SCRIPT = [
   "INT. EDIT BAY - NIGHT",
   "",
@@ -52,59 +50,19 @@ const clipColors = ["bg-orange/80", "bg-black/60", "bg-black/30"];
 
 function VideoPanel() {
   const reduce = useReducedMotion();
-  const [playing, setPlaying] = useState(false);
   return (
     <div className="flex h-full flex-col gap-4">
-      <div className="relative mx-auto aspect-[9/16] h-[210px] overflow-hidden border border-gray">
-        {playing ? (
-          <iframe
-            src={
-              "https://www.youtube-nocookie.com/embed/" +
-              VIDEO_ID +
-              "?autoplay=1&rel=0&playsinline=1"
-            }
-            title="Video preview"
-            allow="autoplay; encrypted-media; picture-in-picture"
-            allowFullScreen
-            className="absolute inset-0 h-full w-full"
-          />
-        ) : (
-          <>
-            <img
-              src={"https://i.ytimg.com/vi/" + VIDEO_ID + "/hqdefault.jpg"}
-              alt="Video thumbnail"
-              className="absolute inset-0 h-full w-full object-cover"
-            />
-            <button
-              onClick={() => setPlaying(true)}
-              aria-label="Play video preview"
-              className="absolute inset-0 flex items-center justify-center"
-            >
-              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-orange">
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 16 16"
-                  className="ml-0.5 fill-white"
-                >
-                  <path d="M3 1.5v13L14 8z" />
-                </svg>
-              </span>
-            </button>
-          </>
-        )}
-      </div>
       <div className="relative flex-1">
         <div className="flex h-full flex-col justify-between">
           {[0, 1, 2].map((row) => (
-            <div key={row} className="relative h-3 bg-gray/40">
+            <div key={row} className="relative h-8 bg-gray/40">
               {clips
                 .filter((c) => c.row === row)
                 .map((c, i) => (
                   <motion.div
                     key={i}
                     className={
-                      "absolute top-0 h-3 origin-left " + clipColors[row]
+                      "absolute top-0 h-8 origin-left " + clipColors[row]
                     }
                     style={{
                       left: c.from + "%",
@@ -269,7 +227,7 @@ export default function InMotion() {
     <Container id="Motion">
       <h2>In motion</h2>
       <div className="grid gap-4 lg:grid-cols-3">
-        <Panel label="Video" note="Preview">
+        <Panel label="Video" note="Timeline">
           <VideoPanel />
         </Panel>
         <Panel label="Automation" note="Dummy data">
