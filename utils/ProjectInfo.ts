@@ -1,30 +1,54 @@
-export const cards = [
-    {
-      title: "Personal Portfolio Website (2024)",
-      desc: "A responsive, visually appealing personal website showcasing skills, projects, and a blog section.",
-      href: '/#',
-      src: "/images/mockup1.png",
-      alt: "Personal Portfolio Website (2024)",
-    },
-    {
-      title: "E-commerce Storefront (2023)",
-      desc: "An interactive online store with product listings, shopping cart functionality, and secure checkout.",
-      href: '/#',
-      src: "/images/mockup2.png",
-      alt: "E-commerce Storefront (2023)",
-    },
-    {
-      title: "Weather Dashboard (2023)",
-      desc: "A real-time weather application that fetches and displays weather data for multiple locations using a weather API.",
-      href: '/#',
-      src: "/images/mockup3.png",
-      alt: "Weather Dashboard (2023)",
-    },
-    {
-      title: "Social Media Feed (2023)",
-      desc: "A dynamic social media feed that displays posts, likes, comments, and user interactions in real-time.",
-      href: '/#',
-      src: "/images/mockup4.png",
-      alt: "Social Media Feed (2023)",
-    },
-  ];
+export type Category = "Video" | "Story" | "Automation";
+
+// Placeholder entries. Replace each with a real piece:
+// title, desc (one line), tools, and href (link to the video, script or demo).
+export const cards: {
+  category: Category;
+  title: string;
+  desc: string;
+  tools: string;
+  href: string;
+}[] = [
+  {
+    category: "Video",
+    title: "Personal video edit 01",
+    desc: "A personal edit. Details coming soon.",
+    tools: "Premiere Pro",
+    href: "",
+  },
+  {
+    category: "Video",
+    title: "Personal video edit 02",
+    desc: "A personal edit. Details coming soon.",
+    tools: "DaVinci Resolve",
+    href: "",
+  },
+  {
+    category: "Story",
+    title: "Script and storytelling sample 01",
+    desc: "A script or story sample. Details coming soon.",
+    tools: "Script",
+    href: "",
+  },
+  {
+    category: "Story",
+    title: "Script and storytelling sample 02",
+    desc: "A script or story sample. Details coming soon.",
+    tools: "Script",
+    href: "",
+  },
+  {
+    category: "Automation",
+    title: "Automation demo 01",
+    desc: "A workflow demo on dummy data. Details coming soon.",
+    tools: "n8n",
+    href: "",
+  },
+  {
+    category: "Automation",
+    title: "Automation demo 02",
+    desc: "A workflow demo on dummy data. Details coming soon.",
+    tools: "n8n",
+    href: "",
+  },
+];

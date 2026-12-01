@@ -1,15 +1,23 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Space_Grotesk, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/atoms/SmoothScroll";
 
-const inter = Inter({ subsets: ["latin"] });
+const grotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-grotesk",
+});
+const serif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: "italic",
+  variable: "--font-serif",
+});
 
-// Replace the title and description here.
-// This will be the title and description of the website.
 export const metadata: Metadata = {
-  title: "Emily Harper",
-  description: "Frontend Developer and Designer.",
+  title: "Maynard Cortez | Video editing, storytelling and AI automation",
+  description:
+    "Video editor, scriptwriter and AI automation builder based in Pasig City, Philippines.",
 };
 
 export default function RootLayout({
@@ -19,7 +27,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={inter.className}>
+      <body className={`${grotesk.variable} ${serif.variable} font-grotesk`}>
         <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>

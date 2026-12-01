@@ -8,30 +8,54 @@
   }
 }
 
-body {
-  @apply bg-black font-inter text-white;
-}
-
-h1 {
-  @apply text-2xl font-normal leading-none text-white md:text-3xl lg:text-4xl;
-}
-
-h2 {
-  @apply pb-14 text-xl md:text-2xl lg:text-3xl font-normal leading-none text-white;
-}
-
-h3 {
-  @apply text-2xl font-normal text-white;
-}
-
-h4 {
-  @apply text-xl font-normal text-white;
-}
-
-p {
-  @apply text-base font-normal text-white;
-}
-
-a {
-  @apply text-base text-white underline;
+@layer base {
+  html {
+    scroll-behavior: auto;
+  }
+  body {
+    @apply bg-white font-grotesk text-black;
+    position: relative;
+  }
+  /* One soft blue glow behind the hero lockup. */
+  body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 120vh;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse 55% 60% at 76% 38%,
+      rgba(141, 176, 224, 0.28),
+      rgba(141, 176, 224, 0.08) 45%,
+      transparent 72%
+    );
+  }
+  /* Fine film grain over the whole page. */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    pointer-events: none;
+    opacity: 0.07;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-grotesk font-medium text-black;
+  }
+  h2 {
+    @apply pb-10 text-4xl leading-none tracking-tight md:text-5xl;
+  }
+  p {
+    @apply text-base font-normal text-black;
+  }
+  a {
+    @apply text-base text-black underline;
+  }
 }
