@@ -10,11 +10,11 @@ module.exports = {
     colors: {
       transparent: "transparent",
       black: "#111214", // ink
-      white: "#F6F4EF", // paper
-      gray: "#D9D5CB", // borders on paper
+      white: "#EEEAE0", // paper
+      gray: "#D2CDC0", // borders on paper
       muted: "#5B5A57", // secondary text on paper
-      orange: "#FF5A36", // accent for fills
-      accent: "#C2381A", // accent for small text on paper (contrast)
+      orange: "#8DB0E0", // soft blue for fills (token name kept)
+      accent: "#2E5A94", // deeper blue for small text on paper
     },
     extend: {
       fontFamily: {
