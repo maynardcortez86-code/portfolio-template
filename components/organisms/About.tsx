@@ -14,7 +14,7 @@ export default function About() {
       <h2>About me</h2>
       <div className="grid items-start gap-10 md:grid-cols-2">
         {/* Photo slot: replace this block with your own photo when ready. */}
-        <div className="flex aspect-[4/3] w-full items-center justify-center rounded-sm bg-black">
+        <div className="flex aspect-[4/3] w-full items-center justify-center rounded-sm border border-gray">
           <img
             src="/brand/mark-dark.svg"
             alt="Maynard Cortez monogram"
@@ -46,7 +46,7 @@ export default function About() {
                       key={t}
                       className={`rounded-sm border px-3 py-1 text-sm ${
                         featured.includes(t)
-                          ? "border-orange bg-orange font-medium text-black"
+                          ? "border-orange bg-orange font-medium text-white"
                           : "border-black"
                       }`}
                     >
