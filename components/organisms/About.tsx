@@ -6,6 +6,8 @@ const toolGroups = [
   { label: "Lead generation", items: ["Apollo", "Google Maps"] },
 ];
 
+const featured = ["Premiere Pro", "n8n", "Apollo"];
+
 export default function About() {
   return (
     <Container id={"About"}>
@@ -30,6 +32,10 @@ export default function About() {
           <p className="pb-3 pt-10 text-sm uppercase text-muted">
             Tools I use
           </p>
+          <p className="pb-4 text-sm text-muted">
+            <span className="mr-2 inline-block h-3 w-3 bg-orange align-middle" />
+            Highly recommended
+          </p>
           <div className="flex flex-col gap-4">
             {toolGroups.map((g) => (
               <div key={g.label}>
@@ -38,7 +44,11 @@ export default function About() {
                   {g.items.map((t) => (
                     <li
                       key={t}
-                      className="rounded-sm border border-black px-3 py-1 text-sm"
+                      className={`rounded-sm border px-3 py-1 text-sm ${
+                        featured.includes(t)
+                          ? "border-orange bg-orange font-medium text-black"
+                          : "border-black"
+                      }`}
                     >
                       {t}
                     </li>
