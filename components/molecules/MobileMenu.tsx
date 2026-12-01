@@ -23,7 +23,7 @@ export default function MobileMenu() {
   return (
     <Disclosure as="div" className="relative z-50 lg:hidden">
       <DisclosureButton
-        className="relative z-50 flex w-screen items-center justify-between border-b-[1px] border-gray bg-black px-4 py-5"
+        className="relative z-50 flex w-screen items-center justify-between border-b-[1px] border-gray bg-white px-4 py-5"
         onClick={() => setIsOpen(!isOpen)}
       >
         <Logo />
@@ -49,7 +49,7 @@ export default function MobileMenu() {
                 ease: "circIn",
               },
             }}
-            className="absolute flex w-screen flex-col gap-5 border-y-[1px] border-gray bg-black px-4 py-16"
+            className="absolute flex w-screen flex-col gap-5 border-y-[1px] border-gray bg-white px-4 py-16"
           >
             {/* Anchors are looped here. */}
             {/* To change the anchor titles, please go to: utils/AnchorsHeader.ts */}
