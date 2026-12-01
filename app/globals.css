@@ -8,30 +8,26 @@
   }
 }
 
-body {
-  @apply bg-black font-inter text-white;
-}
-
-h1 {
-  @apply text-2xl font-normal leading-none text-white md:text-3xl lg:text-4xl;
-}
-
-h2 {
-  @apply pb-14 text-xl md:text-2xl lg:text-3xl font-normal leading-none text-white;
-}
-
-h3 {
-  @apply text-2xl font-normal text-white;
-}
-
-h4 {
-  @apply text-xl font-normal text-white;
-}
-
-p {
-  @apply text-base font-normal text-white;
-}
-
-a {
-  @apply text-base text-white underline;
+@layer base {
+  html {
+    scroll-behavior: auto;
+  }
+  body {
+    @apply bg-white font-grotesk text-black;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-grotesk font-medium text-black;
+  }
+  h2 {
+    @apply pb-10 text-4xl leading-none tracking-tight md:text-5xl;
+  }
+  p {
+    @apply text-base font-normal text-black;
+  }
+  a {
+    @apply text-base text-black underline;
+  }
 }
