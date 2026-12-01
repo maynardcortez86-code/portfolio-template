@@ -3,6 +3,7 @@ import Container from "../atoms/Container";
 export default function Hero() {
   return (
     <Container id={"Home"}>
+      <div aria-hidden className="ruler mb-12" />
       <div className="grid items-center gap-12 lg:grid-cols-2">
         <div>
           <h1 className="text-[44px] leading-[1.02] tracking-tight md:text-[64px] lg:text-[80px]">
