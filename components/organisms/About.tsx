@@ -1,6 +1,10 @@
 import Container from "../atoms/Container";
 
-const tools = ["Premiere Pro", "DaVinci Resolve", "CapCut", "Canva", "n8n"];
+const toolGroups = [
+  { label: "Video", items: ["Premiere Pro", "DaVinci Resolve", "CapCut", "Canva"] },
+  { label: "Automation", items: ["n8n", "Zapier", "Make"] },
+  { label: "Lead generation", items: ["Apollo", "Google Maps"] },
+];
 
 export default function About() {
   return (
@@ -26,16 +30,23 @@ export default function About() {
           <p className="pb-3 pt-10 text-sm uppercase text-muted">
             Tools I use
           </p>
-          <ul className="flex flex-wrap gap-2">
-            {tools.map((t) => (
-              <li
-                key={t}
-                className="rounded-sm border border-black px-3 py-1 text-sm"
-              >
-                {t}
-              </li>
+          <div className="flex flex-col gap-4">
+            {toolGroups.map((g) => (
+              <div key={g.label}>
+                <p className="pb-2 text-sm text-muted">{g.label}</p>
+                <ul className="flex flex-wrap gap-2">
+                  {g.items.map((t) => (
+                    <li
+                      key={t}
+                      className="rounded-sm border border-black px-3 py-1 text-sm"
+                    >
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
       </div>
     </Container>
