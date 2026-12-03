@@ -13,12 +13,11 @@ export default function About() {
     <Container id={"About"}>
       <h2>About me</h2>
       <div className="grid items-start gap-10 md:grid-cols-2">
-        {/* Photo slot: replace this block with your own photo when ready. */}
-        <div className="flex aspect-[4/3] w-full items-center justify-center rounded-sm border border-gray">
+        <div className="relative aspect-[3/4] w-full max-w-md overflow-hidden rounded-sm border border-gray">
           <img
-            src="/brand/mark-dark.svg"
-            alt="Maynard Cortez monogram"
-            className="w-1/2"
+            src="/brand/image.jpg"
+            alt="Portrait of Maynard Cortez"
+            className="absolute inset-0 h-full w-full object-cover object-top"
           />
         </div>
         <div>
