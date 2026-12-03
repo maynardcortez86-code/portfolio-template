@@ -5,7 +5,7 @@ export default function Hero() {
   return (
     <Container id={"Home"}>
       {/* Desktop: the hero stays pinned while you scroll and Maynard takes a seat. */}
-      <div data-sit-track className="lg:h-[170vh]">
+      <div data-sit-track className="lg:-mt-20 lg:h-[170vh]">
         <div
           data-sit-pin
           className="flex flex-col items-center text-center lg:sticky lg:top-20 lg:h-[calc(100svh-5rem)] lg:justify-center"
@@ -23,7 +23,7 @@ export default function Hero() {
           <div className="mt-2 flex justify-center">
             <SitDownScroll />
           </div>
-          <div className="relative z-10 -mt-6 flex flex-wrap justify-center gap-4">
+          <div className="relative z-10 -mt-16 flex flex-wrap justify-center gap-4">
             <a
               href="/#Work"
               className="rounded-sm bg-orange px-6 py-3 text-base font-medium text-white no-underline"
