@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 
 /**
  * Scroll-driven "taking a seat" animation (frames from a Google Flow clip).
- * Frames: /public/sit/sit_001.webp ... sit_060.webp (720x1280).
+ * Frames: /public/portfolio-sit-frames/sit/sit_001.webp ... sit_060.webp (720x1280).
  *
  * Desktop: the hero is pinned (see Hero.tsx, data-sit-track) and scroll
  * progress through that pinned stretch picks the frame.
@@ -14,7 +14,7 @@ import { useEffect, useRef } from "react";
 
 const FRAME_COUNT = 60;
 const framePath = (i: number) =>
-  `/sit/sit_${String(i + 1).padStart(3, "0")}.webp`;
+  `/portfolio-sit-frames/sit/sit_${String(i + 1).padStart(3, "0")}.webp`;
 
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
