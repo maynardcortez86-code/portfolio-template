@@ -15,9 +15,9 @@ const serif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "Maynard Cortez | Video editing, storytelling and AI automation",
+  title: "Maynard Cortez | Video editing, AI automation and lead generation",
   description:
-    "Video editor, scriptwriter and AI automation builder based in Pasig City, Philippines.",
+    "Video editor, AI automation builder and lead-generation specialist based in Pasig City, Philippines.",
 };
 
 export default function RootLayout({

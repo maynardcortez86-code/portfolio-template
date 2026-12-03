@@ -11,14 +11,14 @@ export default function Hero() {
           className="flex flex-col items-center text-center lg:sticky lg:top-20 lg:h-[calc(100svh-5rem)] lg:justify-center"
         >
           <h1 className="max-w-4xl text-[40px] leading-[1.02] tracking-tight md:text-[48px] lg:text-[52px]">
-            I tell{" "}
-            <span className="font-serif italic text-accent">stories</span> on
-            video, and I automate the work behind them.
+            I edit{" "}
+            <span className="font-serif italic text-accent">videos</span>,
+            build AI automations, and find leads for businesses.
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-snug text-muted md:text-lg">
-            I&apos;m Maynard Cortez. Five years of video and scriptwriting, now
-            building AI workflows that take over the repetitive parts of
-            content work.
+            I&apos;m Maynard Cortez, based in Pasig City. Five years in video
+            editing and scriptwriting. I also build automated workflows and
+            lead-generation systems for companies.
           </p>
           <div className="mt-2 flex justify-center">
             <SitDownScroll />
@@ -41,8 +41,8 @@ export default function Hero() {
       </div>
       <div className="mt-16 grid grid-cols-1 gap-4 border-t border-gray pt-6 text-sm uppercase text-muted md:grid-cols-3">
         <p className="text-sm text-muted">01 Video editing</p>
-        <p className="text-sm text-muted">02 Storytelling</p>
-        <p className="text-sm text-muted">03 AI automation</p>
+        <p className="text-sm text-muted">02 AI automation</p>
+        <p className="text-sm text-muted">03 Lead generation</p>
       </div>
     </Container>
   );

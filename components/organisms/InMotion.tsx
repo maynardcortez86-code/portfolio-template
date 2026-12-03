@@ -177,7 +177,7 @@ function AutomationPanel() {
           />
         </circle>
       </svg>
-      <p className="text-sm text-muted">Dummy data. Leads in, sheet out.</p>
+      <p className="text-sm text-muted">Sample data: leads go in, a clean sheet comes out.</p>
     </div>
   );
 }

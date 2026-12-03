@@ -1,23 +1,23 @@
 const steps = [
   {
     n: "01",
-    title: "Story",
-    text: "Start with the script and the point of view, before any footage.",
+    title: "Brief",
+    text: "I find out what you need: a video, a workflow, or a list of leads.",
   },
   {
     n: "02",
-    title: "Edit",
-    text: "Cut it in Premiere Pro, DaVinci Resolve or CapCut. Always captioned.",
+    title: "Plan",
+    text: "I map the script, the workflow steps, or the target customer before building anything.",
   },
   {
     n: "03",
-    title: "Automate",
-    text: "Build the repeatable parts in n8n, Zapier or Make, and find leads with Apollo and Google Maps.",
+    title: "Build",
+    text: "Edit in Premiere Pro, DaVinci Resolve or CapCut, always captioned. Automate in n8n, Zapier or Make. Source leads with Apollo and Google Maps.",
   },
   {
     n: "04",
     title: "Review",
-    text: "Check everything by hand before anything goes out.",
+    text: "I check every output by hand before it goes to you.",
   },
 ];
 

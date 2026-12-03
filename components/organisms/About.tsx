@@ -23,11 +23,11 @@ export default function About() {
         </div>
         <div>
           <p className="text-lg leading-snug lg:text-xl">
-            I&apos;m Maynard Cortez, a video editor, scriptwriter and AI
-            automation builder based in Pasig City, Philippines. I have spent
-            five years turning scripts into videos, and I now build automation
-            that handles the repetitive work around content so more time goes
-            into the story itself.
+            I&apos;m a video editor and scriptwriter with five years of
+            experience, based in Pasig City, Philippines. I also build AI
+            automations in n8n, Zapier and Make, and set up lead-generation
+            systems that find and organize prospects for companies. Three
+            separate services. Hire me for one or all three.
           </p>
           <p className="pb-3 pt-10 text-sm uppercase text-muted">
             Tools I use
