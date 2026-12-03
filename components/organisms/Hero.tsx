@@ -10,7 +10,7 @@ export default function Hero() {
           data-sit-pin
           className="flex flex-col items-center text-center lg:sticky lg:top-20 lg:h-[calc(100svh-5rem)] lg:justify-center"
         >
-          <h1 className="max-w-4xl text-[40px] leading-[1.02] tracking-tight md:text-[56px] lg:text-[60px]">
+          <h1 className="max-w-4xl text-[40px] leading-[1.02] tracking-tight md:text-[48px] lg:text-[52px]">
             I tell{" "}
             <span className="font-serif italic text-accent">stories</span> on
             video, and I automate the work behind them.
