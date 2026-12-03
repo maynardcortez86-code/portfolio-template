@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 
 /**
  * Scroll-driven "taking a seat" animation (frames from a Google Flow clip).
- * Frames: /public/portfolio-sit-frames/sit/sit_001.webp ... sit_060.webp (720x1280).
+ * Frames: /public/sit-cutout/portfolio-sit-frames/cut/sit_001.webp ... sit_060.webp (720x1280).
  *
  * Desktop: the hero is pinned (see Hero.tsx, data-sit-track) and scroll
  * progress through that pinned stretch picks the frame.
@@ -14,7 +14,7 @@ import { useEffect, useRef } from "react";
 
 const FRAME_COUNT = 60;
 const framePath = (i: number) =>
-  `/portfolio-sit-frames/sit/sit_${String(i + 1).padStart(3, "0")}.webp`;
+  `/sit-cutout/portfolio-sit-frames/cut/sit_${String(i + 1).padStart(3, "0")}.webp`;
 
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
@@ -72,6 +72,7 @@ export default function SitDownScroll() {
         canvas.width = img.naturalWidth;
         canvas.height = img.naturalHeight;
       }
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(img, 0, 0);
       current = index;
     };
@@ -109,7 +110,7 @@ export default function SitDownScroll() {
       ref={canvasRef}
       role="img"
       aria-label="Maynard Cortez in a black suit taking a seat"
-      className="h-[60vh] max-h-[640px] w-auto max-w-full rounded-sm lg:h-[70vh]"
+      className="h-[68vh] w-auto max-w-full lg:h-[calc(100svh-21rem)] lg:min-h-[420px]"
       style={{ aspectRatio: "720 / 1280" }}
     />
   );
