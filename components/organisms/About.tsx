@@ -1,19 +1,19 @@
 import Container from "../atoms/Container";
 
 const toolGroups = [
+  { label: "Lead generation", items: ["Apollo", "Google Maps"] },
   { label: "Video", items: ["Premiere Pro", "DaVinci Resolve", "CapCut", "Canva"] },
   { label: "Automation", items: ["n8n", "Zapier", "Make"] },
-  { label: "Lead generation", items: ["Apollo", "Google Maps"] },
 ];
 
-const featured = ["Premiere Pro", "n8n", "Apollo"];
+const featured = ["Apollo", "Premiere Pro", "n8n"];
 
 export default function About() {
   return (
     <Container id={"About"}>
       <h2>About me</h2>
       <div className="grid items-start gap-10 md:grid-cols-2">
-        <div className="relative aspect-[3/4] w-full max-w-md overflow-hidden rounded-sm border border-gray">
+        <div className="relative aspect-[3/4] w-full max-w-md overflow-hidden chamfer">
           <img
             src="/brand/image.jpg"
             alt="Portrait of Maynard Cortez"
@@ -22,11 +22,10 @@ export default function About() {
         </div>
         <div>
           <p className="text-lg leading-snug lg:text-xl">
-            I&apos;m Maynard Cortez, a video editor, scriptwriter and AI
-            automation builder based in Pasig City, Philippines. I have spent
-            five years turning scripts into videos, and I now build automation
-            that handles the repetitive work around content so more time goes
-            into the story itself.
+            I find and organize leads for companies, so they know who to talk
+            to next. I&apos;m also a video editor and scriptwriter with five
+            years of experience, based in Pasig City, Philippines. When you are
+            ready for the next step, I automate the repetitive work in n8n.
           </p>
           <p className="pb-3 pt-10 text-sm uppercase text-muted">
             Tools I use

@@ -1,23 +1,31 @@
+import MetalBackground from "@/components/atoms/MetalBackground";
 import About from "@/components/organisms/About";
+import ChromeStory from "@/components/organisms/ChromeStory";
+import Clients from "@/components/organisms/Clients";
 import Contact from "@/components/organisms/Contact";
 import Approach from "@/components/organisms/Approach";
 import Footer from "@/components/organisms/Footer";
 import Header from "@/components/organisms/Header";
-import Hero from "@/components/organisms/Hero";
-import InMotion from "@/components/organisms/InMotion";
-import Projects from "@/components/organisms/Projects";
+import Services from "@/components/organisms/Services";
 
 export default function Home() {
   return (
     <>
+      <MetalBackground />
       <Header />
-      <Hero />
-      <InMotion />
-      <Projects />
+      <ChromeStory />
+      {/* Visitors who turn motion off get the still version instead. */}
+      <div className="hidden motion-reduce:block">
+        <Services />
+      </div>
+      <Clients />
       <About />
       <Approach />
-      <Contact />
-      <Footer />
+      {/* 60-30-10: pale chrome 60, deep navy 30 (here and in Clients), bright blue 10. */}
+      <div className="bg-black">
+        <Contact />
+        <Footer />
+      </div>
     </>
   );
 }

@@ -29,7 +29,7 @@ function Panel({
   children: React.ReactNode;
 }) {
   return (
-    <div className="border border-gray p-5">
+    <div className="rounded-sm border border-gray bg-[#FFFFFF] p-5">
       <div className="mb-4 flex items-center justify-between text-sm uppercase">
         <span className="text-accent">{label}</span>
         <span className="text-muted">{note}</span>
@@ -177,7 +177,7 @@ function AutomationPanel() {
           />
         </circle>
       </svg>
-      <p className="text-sm text-muted">Dummy data. Leads in, sheet out.</p>
+      <p className="text-sm text-muted">Sample data: leads go in, a clean sheet comes out.</p>
     </div>
   );
 }

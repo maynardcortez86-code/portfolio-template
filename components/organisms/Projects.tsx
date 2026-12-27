@@ -1,4 +1,5 @@
 "use client";
+// Not on the page yet. Add <Projects /> back in app/page.tsx once real pieces are in utils/ProjectInfo.ts.
 import { useState } from "react";
 import Container from "../atoms/Container";
 import { cards } from "@/utils/ProjectInfo";
@@ -12,7 +13,7 @@ export default function Projects() {
   return (
     <Container id="Work">
       <h2>Selected work</h2>
-      <div className="mb-10 flex flex-wrap gap-3">
+      <div className="mb-6 flex flex-wrap gap-3">
         {filters.map((f) => (
           <button
             key={f}
@@ -30,7 +31,7 @@ export default function Projects() {
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         {shown.map((card, index) => {
           const body = (
-            <div className="flex h-full min-h-[220px] flex-col justify-between border border-gray p-6">
+            <div className="flex h-full min-h-[220px] flex-col justify-between rounded-sm border border-gray bg-[#FFFFFF] p-6">
               <p className="text-sm uppercase text-accent">{card.category}</p>
               <div>
                 <p className="pb-2 text-2xl font-medium leading-tight">
