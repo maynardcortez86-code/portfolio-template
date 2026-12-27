@@ -376,8 +376,8 @@ export default function ChromeStory() {
             return (
               <div
                 key={b.title}
-                className={`absolute inset-x-4 top-2 transition-[opacity,transform] duration-500 ease-out lg:top-1/2 lg:-translate-y-1/2 ${
-                  i === beat ? "opacity-100" : "pointer-events-none opacity-0"
+                className={`absolute inset-x-4 top-2 transition-opacity ease-out lg:top-1/2 lg:-translate-y-1/2 ${
+                  i === beat ? "opacity-100 delay-150 duration-300" : "pointer-events-none opacity-0 duration-150"
                 }`}
               >
                 <Title
