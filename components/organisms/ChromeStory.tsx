@@ -256,7 +256,7 @@ export default function ChromeStory() {
     const u = (n: string) => gl.getUniformLocation(program, n);
     const uR = u("uR"), uT = u("uT"), uM = u("uM"), uA = u("uA"), uB = u("uB"), uF = u("uF"), uD = u("uD"), uQ = u("uQ"), uH = u("uH");
     const shapeOf = (i: number) => BEATS[i].shape;
-    const REACH = [1.7, 2.0, 2.85, 2.45, 1.75]; // squared size of each shape, so empty space costs nothing
+    const REACH = [2.0, 2.0, 2.85, 2.45, 1.75]; // squared size of each shape, so empty space costs nothing
 
     const pointer = { x: 0, y: 0 }, eased = { x: 0, y: 0, p: progress() };
     const onMove = (e: PointerEvent) => {
