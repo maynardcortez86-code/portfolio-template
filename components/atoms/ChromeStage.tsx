@@ -134,10 +134,13 @@ function start() {
     if (!stages.size) return stop();
     requestAnimationFrame(draw);
     if (now - last < 30) return; // about 30 frames a second is enough here
-    if (last && now - last > 70 && frames > 5) slow++;
+    const gap = now - last;
+    // Long gaps are a hidden tab, not a slow device.
+    if (frames > 30 && gap > 60 && gap < 400) slow += 2;
+    else if (slow > 0) slow--;
     last = now;
     if (still && frames > 2) return;
-    if (slow > 12 && scale > 0.9) {
+    if (slow > 24 && scale > 1.2) {
       scale *= 0.7; // slower device: draw fewer pixels
       slow = 0;
     }
@@ -146,7 +149,11 @@ function start() {
       if (!s.visible) return;
       const w = Math.round(s.el.clientWidth * scale), h = Math.round(s.el.clientHeight * scale);
       if (!w || !h) return;
-      if (src.width !== w || src.height !== h) { src.width = w; src.height = h; }
+      // Grow the shared canvas only when needed: resizing it every frame is slow.
+      if (src.width < w || src.height < h) {
+        src.width = Math.max(src.width, w);
+        src.height = Math.max(src.height, h);
+      }
       if (s.el.width !== w || s.el.height !== h) { s.el.width = w; s.el.height = h; }
       s.mx += (pointer.x - s.mx) * 0.08;
       s.my += (pointer.y - s.my) * 0.08;
@@ -156,7 +163,7 @@ function start() {
       gl.uniform1f(uK, s.kind);
       gl.uniform2f(uM, s.mx, s.my);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
-      s.el.getContext("2d")?.drawImage(src, 0, 0);
+      s.el.getContext("2d")?.drawImage(src, 0, src.height - h, w, h, 0, 0, w, h);
     });
   };
   requestAnimationFrame(draw);
