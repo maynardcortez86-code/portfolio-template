@@ -68,15 +68,13 @@ export default function Clients() {
       className="relative bg-black px-4 pb-14 pt-24 md:pb-32 md:pt-40"
     >
       <h2 className="text-white">Who I work with</h2>
-      <div className="-mt-2 mb-6 flex flex-wrap gap-2" role="group" aria-label="Choose a type of client">
+      <div className="-mt-2 mb-7 flex flex-wrap gap-x-3 gap-y-2" role="group" aria-label="Choose a type of client">
         {clients.map((x, i) => (
           <button
             key={x.name}
             onClick={() => setActive(i)}
             aria-pressed={i === active}
-            className={`border px-4 py-3 font-tech text-sm transition-colors ${
-              i === active ? "border-orange bg-orange text-white" : "border-[#5F7FAE] text-white hover:border-white"
-            }`}
+            className={`btn3d px-4 py-3 font-tech text-sm md:px-5 ${i === active ? "btn3d-blue" : ""}`}
           >
             {x.name}
           </button>

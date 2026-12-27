@@ -390,6 +390,16 @@ export default function ChromeStory() {
                   {b.title}
                 </Title>
                 <p className="max-w-md text-lg leading-snug text-muted md:text-xl">{b.text}</p>
+                {/* The invitation shows at the start and at the end. */}
+                {(i === 0 || i === BEATS.length - 1) && (
+                  <a
+                    href="#Contact"
+                    tabIndex={i === beat ? undefined : -1}
+                    className={`btn3d btn3d-red mt-6 px-7 py-4 font-tech text-base md:text-lg ${i === beat ? "pointer-events-auto" : ""}`}
+                  >
+                    Let&apos;s talk
+                  </a>
+                )}
               </div>
             );
           })}

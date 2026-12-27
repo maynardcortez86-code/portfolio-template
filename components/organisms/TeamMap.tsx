@@ -78,17 +78,13 @@ export default function TeamMap() {
 
   return (
     <div ref={ref} className="grid gap-6 lg:grid-cols-[260px_1fr]">
-      <div className="flex flex-wrap content-start gap-2 lg:flex-col" role="group" aria-label="Choose a team">
+      <div className="flex flex-wrap content-start gap-x-3 gap-y-2 lg:flex-col" role="group" aria-label="Choose a team">
         {teams.map((t, i) => (
           <button
             key={t.name}
             onClick={() => setActive(i)}
             aria-pressed={i === active}
-            className={`border px-4 py-3 text-left font-tech text-sm transition-colors ${
-              i === active
-                ? "border-black bg-black text-white"
-                : "border-black bg-[#FFFFFF]/60 hover:bg-[#FFFFFF]"
-            }`}
+            className={`btn3d px-4 py-3 text-left font-tech text-sm ${i === active ? "btn3d-blue" : ""}`}
           >
             {t.name}
           </button>
