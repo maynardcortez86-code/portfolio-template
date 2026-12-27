@@ -144,7 +144,7 @@ float map(vec3 p){
   if(uF>.001){ b=shape(p,uB); gb=gTint; }
   gTint=mix(ga,gb,uF);
   float w=sin(p.x*5.+uT*2.)*sin(p.y*5.-uT)*sin(p.z*5.)*.05*sin(uF*3.14159);
-  float m=(mix(a,b,uF)+w)*.7;
+  float m=(mix(a,b,uF)-.15*sin(uF*3.14159)+w)*.7;   // swells while it changes, so it never breaks apart
   return uF<.001?a:(uF>.999?b:m);
 }
 float sky(vec3 d,float s){
@@ -312,7 +312,7 @@ export default function ChromeStory() {
       gl.uniform1f(uF, mix);
       gl.uniform1f(uD, drag.angle);
       gl.uniform1f(uQ, b === 4 ? mix : 0);
-      gl.uniform1f(uH, mix < 0.001 ? REACH[a] : Math.max(REACH[a], REACH[b]) + 0.15);
+      gl.uniform1f(uH, mix < 0.001 ? REACH[a] : Math.max(REACH[a], REACH[b]) + 0.5);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
     const io = new IntersectionObserver(([e]) => {
@@ -361,7 +361,7 @@ export default function ChromeStory() {
                 style={{ transitionDelay: i === beat ? `${250 + j * 160}ms` : "0ms" }}
                 className={`pointer-events-none absolute px-4 py-2 font-tech text-xs transition-[opacity,transform] duration-500 ease-out md:px-5 md:py-3 md:text-sm ${
                   ["left-4 top-[22%] lg:left-[9%]", "right-4 top-[17%] lg:right-[6%]", "bottom-[10%] left-4 lg:bottom-[20%] lg:left-[13%]"][j]
-                } ${j === 2 ? "bg-red text-white" : "bg-[#FFFFFF] text-black"} ${
+                } ${j === 2 ? "bg-red text-white" : "bg-black text-white"} ${
                   i === beat ? "opacity-100" : `opacity-0 ${j === 1 ? "-translate-x-16" : "translate-x-16"}`
                 }`}
               >
