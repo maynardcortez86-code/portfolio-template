@@ -5,7 +5,7 @@ export default function Footer() {
       <p className="text-sm uppercase text-[#C3D6EE]">maynard cortez © 2026</p>
       {/* The template's MIT license stays in LICENSE.md. */}
       <p className="text-sm uppercase text-[#C3D6EE]">
-        Made with the help of AI, just for fun. A hobby project.
+        A hobby site, built for fun with a little help from AI.
       </p>
     </div>
   );
