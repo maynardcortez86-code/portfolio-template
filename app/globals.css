@@ -15,6 +15,7 @@
   body {
     @apply bg-white font-grotesk text-black;
     position: relative;
+    overflow-x: clip;
   }
   /* One soft blue glow behind the intro and cards. */
   body::before {
@@ -32,6 +33,7 @@
       rgba(31, 95, 191, 0.05) 45%,
       transparent 72%
     );
+    animation: glow-drift 14s ease-in-out infinite alternate;
   }
   h1,
   h2,
@@ -48,4 +50,43 @@
   a {
     @apply text-base text-black underline;
   }
+}
+
+/* Site movement */
+@keyframes glow-drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-32%); }
+}
+@keyframes motif-playhead {
+  from { transform: translateX(0); }
+  to { transform: translateX(118px); }
+}
+@keyframes motif-line {
+  0% { transform: scaleX(0); }
+  35%, 85% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+@keyframes motif-pulse {
+  0% { transform: translateX(0); }
+  45%, 55% { transform: translateX(46px); }
+  100% { transform: translateX(92px); }
+}
+@keyframes motif-node {
+  0%, 40%, 70%, 100% { transform: scale(1); }
+  52% { transform: scale(1.25); }
+}
+.motif-playhead { animation: motif-playhead 4s linear infinite; }
+.motif-line { transform-origin: left; animation: motif-line 4.5s ease-out infinite both; }
+.motif-pulse { animation: motif-pulse 3s ease-in-out infinite; }
+.motif-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: motif-node 3s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  .motif-playhead,
+  .motif-line,
+  .motif-pulse,
+  .motif-node { animation: none; }
 }
