@@ -20,6 +20,13 @@ const clients = [
     offers: ["Shops and clinics that fit your offer", "Before and after videos, captioned", "Bookings, reminders and follow-ups sent"],
   },
   {
+    name: "Beauty and wellness",
+    who: "Salons, spas, clinics, skincare brands and online shops.",
+    photo: "beauty",
+    focus: "50% 40%",
+    offers: ["Partners and group bookings near you", "Treatment and product videos, captioned", "Bookings, reminders and follow-ups"],
+  },
+  {
     name: "Industry",
     who: "Manufacturers, suppliers, maintenance teams and auto shops.",
     photo: "industry",
