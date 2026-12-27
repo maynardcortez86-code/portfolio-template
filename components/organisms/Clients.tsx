@@ -47,23 +47,23 @@ export default function Clients() {
   const [active, setActive] = useState(0);
   const c = clients[active];
   return (
-    <div id="Clients" className="border-t border-gray px-4 py-14 md:py-32">
-      <h2>Who I work with</h2>
+    <div id="Clients" className="bg-black px-4 py-14 md:py-32">
+      <h2 className="text-white">Who I work with</h2>
       <div className="-mt-2 mb-6 flex flex-wrap gap-2" role="group" aria-label="Choose a type of client">
         {clients.map((x, i) => (
           <button
             key={x.name}
             onClick={() => setActive(i)}
             aria-pressed={i === active}
-            className={`border border-black px-4 py-3 font-tech text-sm transition-colors ${
-              i === active ? "bg-black text-white" : "bg-[#FFFFFF]/60 hover:bg-[#FFFFFF]"
+            className={`border px-4 py-3 font-tech text-sm transition-colors ${
+              i === active ? "border-orange bg-orange text-white" : "border-[#5F7FAE] text-white hover:border-white"
             }`}
           >
             {x.name}
           </button>
         ))}
       </div>
-      <div className="chamfer grid bg-[#FFFFFF]/80 lg:grid-cols-[1.5fr_1fr]">
+      <div className="chamfer grid bg-[#123463] lg:grid-cols-[1.5fr_1fr]">
         {/* All photos stay loaded, so switching is a clean fade. */}
         <div className="relative aspect-[4/3] overflow-hidden bg-[#1B2430] md:aspect-[16/9] lg:aspect-auto lg:min-h-[520px]">
           {photos.map((p) => (
@@ -79,13 +79,13 @@ export default function Clients() {
           ))}
         </div>
         <div className="flex flex-col justify-center p-6 md:p-10" aria-live="polite">
-          <h3 className="pb-3 font-tech text-xl md:text-2xl">{c.name}</h3>
-          <p className="pb-8 text-muted">{c.who}</p>
+          <h3 className="pb-3 text-white font-tech text-xl md:text-2xl">{c.name}</h3>
+          <p className="pb-8 text-[#C3D6EE]">{c.who}</p>
           <dl className="grid gap-5">
             {c.offers.map((o, i) => (
-              <div key={labels[i]} className="border-t border-gray pt-4">
-                <dt className="pb-1 text-sm text-accent">{labels[i]}</dt>
-                <dd className="text-lg leading-snug">{o}</dd>
+              <div key={labels[i]} className="border-t border-[#3B5C8C] pt-4">
+                <dt className="pb-1 text-sm text-[#8CC4FF]">{labels[i]}</dt>
+                <dd className="text-lg leading-snug text-white">{o}</dd>
               </div>
             ))}
           </dl>
