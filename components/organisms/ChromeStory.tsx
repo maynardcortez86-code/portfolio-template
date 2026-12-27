@@ -107,7 +107,7 @@ float shape(vec3 p,float k){
   } else if(k>2.5){
     vec2 l=logo(p.xy);
     float n=slab(l.x,p.z+.17,.10), c=slab(l.y,p.z-.17,.10);
-    gTint.x=c<n?1.:0.;
+    gTint=c<n?vec2(0.,.86):vec2(1.,0.);         // N in blue chrome, C in red chrome
     d=min(n,c);
   } else if(k<.5){
     vec3 q=p; q.x+=.14;
@@ -347,7 +347,7 @@ export default function ChromeStory() {
             }`}
           />
           {plain && !hello && (
-            <img src="/brand/mark-navy.svg" alt="" className="absolute left-1/2 top-1/2 w-1/2 -translate-x-1/2 -translate-y-1/2" />
+            <img src="/brand/mark-blue-red.svg" alt="" className="absolute left-1/2 top-1/2 w-1/2 -translate-x-1/2 -translate-y-1/2" />
           )}
           <canvas
             ref={canvas}

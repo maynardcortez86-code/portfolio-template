@@ -13,6 +13,13 @@ const clients = [
     offers: ["A checked list of companies that fit", "Company stories and explainers", "Follow-ups and reports on autopilot"],
   },
   {
+    name: "Beauty and wellness",
+    who: "Salons, clinics, spas and online beauty shops.",
+    photo: "wellness",
+    focus: "50% 20%",
+    offers: ["Shops and clinics that fit your offer", "Before and after videos, captioned", "Bookings, reminders and follow-ups sent"],
+  },
+  {
     name: "Industry",
     who: "Manufacturers, suppliers, maintenance teams and auto shops.",
     photo: "industry",
