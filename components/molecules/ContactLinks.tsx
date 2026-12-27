@@ -8,7 +8,7 @@ export default function ContactLinks() {
       {contact.email && (
         <Link
           href={`mailto:${contact.email}`}
-          className="inline-block break-all pb-2 text-xl font-medium text-[#8CC4FF] underline underline-offset-4 md:text-3xl"
+          className="inline-block self-start break-all bg-red px-5 py-4 text-lg font-medium text-white no-underline transition-colors hover:bg-[#B81F2F] md:px-8 md:py-6 md:text-3xl"
         >
           {contact.email}
         </Link>

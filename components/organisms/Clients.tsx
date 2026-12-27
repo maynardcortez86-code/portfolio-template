@@ -1,5 +1,6 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 
 // One entry per type of client. Change the text here.
 // photo: a file in public/looks. focus: which part of the photo stays in view when it is cropped.
@@ -46,8 +47,19 @@ const photos = clients.map((x) => x.photo);
 export default function Clients() {
   const [active, setActive] = useState(0);
   const c = clients[active];
+  // The navy panel slides in on a slant and straightens as you scroll to it.
+  const box = useRef<HTMLDivElement>(null);
+  const still = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: box, offset: ["start end", "start 0.25"] });
+  const slant = useTransform(scrollYProgress, [0, 1], [220, 0]);
+  const clipPath = useTransform(slant, (v) => `polygon(0 ${v}px, 100% 0, 100% 100%, 0 100%)`);
   return (
-    <div id="Clients" className="bg-black px-4 py-14 md:py-32">
+    <motion.div
+      ref={box}
+      id="Clients"
+      style={still ? undefined : { clipPath }}
+      className="relative bg-black px-4 pb-14 pt-24 md:pb-32 md:pt-40"
+    >
       <h2 className="text-white">Who I work with</h2>
       <div className="-mt-2 mb-6 flex flex-wrap gap-2" role="group" aria-label="Choose a type of client">
         {clients.map((x, i) => (
@@ -91,6 +103,6 @@ export default function Clients() {
           </dl>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }
