@@ -1,6 +1,3 @@
-"use client";
-import { motion, useReducedMotion } from "framer-motion";
-
 const steps = [
   {
     n: "01",
@@ -25,34 +22,18 @@ const steps = [
 ];
 
 export default function Approach() {
-  const reduce = useReducedMotion();
   return (
     <div id="Approach" className="border-y border-gray bg-[#E8EFF9] px-4 py-14 md:py-32">
       <h2>How I work</h2>
       <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-        {steps.map((s, i) => (
-          <motion.div
-            key={s.n}
-            className="relative border-t border-gray pt-4"
-            initial={reduce ? false : { opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.5, delay: i * 0.2, ease: "easeOut" }}
-          >
-            {/* Blue line that draws across, step by step. */}
-            <motion.span
-              className="absolute -top-px left-0 h-0.5 w-full origin-left bg-orange"
-              initial={reduce ? false : { scaleX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: 0.2 + i * 0.2, ease: "easeOut" }}
-            />
+        {steps.map((s) => (
+          <div key={s.n} className="border-t border-gray pt-4">
             <p className="text-sm uppercase text-accent">{s.n}</p>
             <p className="pb-2 pt-3 text-3xl font-medium">
               {s.title}
             </p>
             <p className="text-base text-muted">{s.text}</p>
-          </motion.div>
+          </div>
         ))}
       </div>
     </div>

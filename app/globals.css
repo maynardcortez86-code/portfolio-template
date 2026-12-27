@@ -18,24 +18,6 @@
     position: relative;
     overflow-x: clip;
   }
-  /* One soft blue glow behind the intro and cards. */
-  body::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: -40%;
-    height: 120vh;
-    z-index: -1;
-    pointer-events: none;
-    background: radial-gradient(
-      ellipse 39% 60% at 54% 38%,
-      rgba(31, 95, 191, 0.13),
-      rgba(31, 95, 191, 0.05) 45%,
-      transparent 72%
-    );
-    animation: glow-drift 14s ease-in-out infinite alternate;
-  }
   h1,
   h2,
   h3,
@@ -53,41 +35,20 @@
   }
 }
 
-/* Site movement */
-@keyframes glow-drift {
-  from { transform: translateX(0); }
-  to { transform: translateX(-23%); }
+/* Service card graphics: still until the card is hovered. */
+@keyframes art-playhead {
+  0%, 100% { transform: translateX(0); }
+  30% { transform: translateX(-96px); }
+  75% { transform: translateX(136px); }
 }
-@keyframes motif-playhead {
-  from { transform: translateX(0); }
-  to { transform: translateX(118px); }
-}
-@keyframes motif-line {
-  0% { transform: scaleX(0); }
-  35%, 85% { transform: scaleX(1); opacity: 1; }
-  100% { transform: scaleX(1); opacity: 0; }
-}
-@keyframes motif-pulse {
+@keyframes art-signal {
   0% { transform: translateX(0); }
-  45%, 55% { transform: translateX(46px); }
-  100% { transform: translateX(92px); }
+  45%, 55% { transform: translateX(90px); }
+  100% { transform: translateX(180px); }
 }
-@keyframes motif-node {
-  0%, 40%, 70%, 100% { transform: scale(1); }
-  52% { transform: scale(1.25); }
-}
-.motif-playhead { animation: motif-playhead 4s linear infinite; }
-.motif-line { transform-origin: left; animation: motif-line 4.5s ease-out infinite both; }
-.motif-pulse { animation: motif-pulse 3s ease-in-out infinite; }
-.motif-node {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: motif-node 3s ease-in-out infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  body::before,
-  .motif-playhead,
-  .motif-line,
-  .motif-pulse,
-  .motif-node { animation: none; }
+.art-lead { transition: transform 0.4s ease-out; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .art-card:hover .art-playhead { animation: art-playhead 4s ease-in-out infinite; }
+  .art-card:hover .art-signal { animation: art-signal 2.4s ease-in-out infinite; }
+  .art-card:hover .art-lead { transform: translateX(18px); }
 }
