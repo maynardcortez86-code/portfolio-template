@@ -68,7 +68,7 @@ export default function TeamMap() {
         sorted
           ? t.auto
             ? "bg-orange text-white"
-            : "bg-[#FFFFFF] text-black"
+            : "bg-[#CFE2F7] text-black"
           : "bg-[#D3E4F6] text-black"
       }`}
     >
