@@ -29,15 +29,15 @@ const clients = [
     name: "Gaming",
     who: "Streamers, esports teams and gaming communities.",
     photo: "gaming",
-    focus: "55% 12%",
+    focus: "60% 10%",
     offers: ["Sponsors that back gaming", "Stream highlights and montages", "New clips shared with your community"],
   },
   {
     name: "Sports",
     who: "Clubs, leagues, gyms and teams.",
     photo: "sports",
-    focus: "45% 12%",
-    offers: ["Local sponsors and new members", "Game highlights and player features", "Sign-ups, schedules and reminders"],
+    focus: "40% 4%",
+    offers: ["Appointments with sponsors and new members", "Game highlights and player features", "Bookings, schedules and reminders"],
   },
 ];
 const labels = ["Leads", "Video", "Automation"];
