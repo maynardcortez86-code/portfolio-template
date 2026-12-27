@@ -35,6 +35,14 @@
   }
 }
 
+/* Gentle entrance for the intro and service cards. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(28px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise 0.6s ease-out backwards; }
+}
+
 /* Service card graphics: still until the card is hovered. */
 @keyframes art-playhead {
   0%, 100% { transform: translateX(0); }

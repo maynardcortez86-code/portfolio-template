@@ -1,7 +1,3 @@
-"use client";
-import { motion, useReducedMotion } from "framer-motion";
-import Container from "../atoms/Container";
-
 // One simple graphic per card. It rests until the card is hovered (see globals.css).
 function VideoArt() {
   return (
@@ -64,32 +60,30 @@ const services = [
 ];
 
 export default function Services() {
-  const reduce = useReducedMotion();
   return (
-    <Container id="Services">
+    // Plain CSS movement here, so the top of the page never waits for scripts.
+    <div id="Services" className="border-b border-gray px-4 py-14 md:py-32">
       {/* Small intro: left edge lines up with the cards below. */}
-      <h1 className="mb-10 max-w-4xl text-[32px] leading-[1.1] tracking-tight md:-mt-14 md:mb-14 md:text-5xl">
+      <h1 className="rise mb-10 max-w-4xl text-[32px] leading-[1.1] tracking-tight md:-mt-14 md:mb-14 md:text-5xl">
         I edit videos, build AI automations, and find leads for{" "}
         <span className="font-serif italic text-accent">businesses.</span>
       </h1>
       <h2 className="sr-only">Services</h2>
       <div className="grid gap-6 md:grid-cols-3">
         {services.map(({ title, text, panel, Art }, i) => (
-          <motion.div
+          <div
             key={title}
-            className="art-card"
-            initial={reduce ? false : { opacity: 0, y: 32 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 + i * 0.12, ease: "easeOut" }}
+            className="art-card rise"
+            style={{ animationDelay: `${0.15 + i * 0.12}s` }}
           >
             <div className={`aspect-[4/3] overflow-hidden rounded-lg ${panel}`}>
               <Art />
             </div>
             <h3 className="pb-1 pt-5 text-2xl leading-tight">{title}</h3>
             <p className="text-muted">{text}</p>
-          </motion.div>
+          </div>
         ))}
       </div>
-    </Container>
+    </div>
   );
 }
