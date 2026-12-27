@@ -11,8 +11,19 @@ export default function Projects() {
 
   return (
     <Container id="Work">
-      <h2>Selected work</h2>
-      <div className="mb-10 flex flex-wrap gap-3">
+      {/* Small intro: left edge lines up with the cards below. */}
+      <div className="mb-10 md:-mt-16">
+        <h1 className="max-w-3xl text-[28px] leading-[1.15] tracking-tight md:text-4xl">
+          I edit{" "}
+          <span className="font-serif italic text-accent">videos</span>, build{" "}
+          <span className="font-serif italic text-accent">AI automations</span>,
+          and find <span className="font-serif italic text-accent">leads</span>{" "}
+          for businesses.
+        </h1>
+        <p className="pt-3 text-muted">Maynard Cortez, Pasig City.</p>
+      </div>
+      <h2 className="sr-only">Selected work</h2>
+      <div className="mb-6 flex flex-wrap gap-3">
         {filters.map((f) => (
           <button
             key={f}
