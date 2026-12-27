@@ -23,7 +23,7 @@ const steps = [
 
 export default function Approach() {
   return (
-    <div id="Approach" className="border-y border-gray bg-[#0A0B0D] px-4 py-14 md:py-32">
+    <div id="Approach" className="border-y border-gray bg-[#E8EFF9] px-4 py-14 md:py-32">
       <h2>How I work</h2>
       <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
         {steps.map((s) => (

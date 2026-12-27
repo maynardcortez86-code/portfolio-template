@@ -41,7 +41,7 @@ export default function Projects() {
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         {shown.map((card, index) => {
           const body = (
-            <div className="flex h-full min-h-[220px] flex-col justify-between border border-gray p-6">
+            <div className="flex h-full min-h-[220px] flex-col justify-between rounded-sm border border-gray bg-[#FFFFFF] p-6">
               <p className="text-sm uppercase text-accent">{card.category}</p>
               <div>
                 <p className="pb-2 text-2xl font-medium leading-tight">

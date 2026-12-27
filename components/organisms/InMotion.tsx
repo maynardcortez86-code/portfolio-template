@@ -29,7 +29,7 @@ function Panel({
   children: React.ReactNode;
 }) {
   return (
-    <div className="border border-gray p-5">
+    <div className="rounded-sm border border-gray bg-[#FFFFFF] p-5">
       <div className="mb-4 flex items-center justify-between text-sm uppercase">
         <span className="text-accent">{label}</span>
         <span className="text-muted">{note}</span>

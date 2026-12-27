@@ -9,12 +9,12 @@ module.exports = {
   theme: {
     colors: {
       transparent: "transparent",
-      black: "#EEEAE0", // light text color (dark theme; name kept from template)
-      white: "#111214", // page background, ink (dark theme; name kept from template)
-      gray: "#2A2D33", // borders on paper
-      muted: "#A3A19B", // secondary text on paper
-      orange: "#8DB0E0", // soft blue for fills (token name kept)
-      accent: "#8DB0E0", // deeper blue for small text on paper
+      black: "#14233B", // main text, deep navy
+      white: "#F6F8FB", // page background, soft cool white
+      gray: "#D3DBE6", // borders
+      muted: "#52607A", // secondary text
+      orange: "#1F5FBF", // blue for buttons and fills (token name kept from template)
+      accent: "#1F5FBF", // blue for accent words and labels
     },
     extend: {
       fontFamily: {

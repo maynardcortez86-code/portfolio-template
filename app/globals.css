@@ -16,7 +16,7 @@
     @apply bg-white font-grotesk text-black;
     position: relative;
   }
-  /* One soft blue glow behind the hero lockup. */
+  /* One soft blue glow behind the intro and cards. */
   body::before {
     content: "";
     position: absolute;
@@ -28,20 +28,10 @@
     pointer-events: none;
     background: radial-gradient(
       ellipse 55% 60% at 76% 38%,
-      rgba(141, 176, 224, 0.28),
-      rgba(141, 176, 224, 0.08) 45%,
+      rgba(31, 95, 191, 0.13),
+      rgba(31, 95, 191, 0.05) 45%,
       transparent 72%
     );
-  }
-  /* Fine film grain over the whole page. */
-  body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 40;
-    pointer-events: none;
-    opacity: 0.07;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   }
   h1,
   h2,
