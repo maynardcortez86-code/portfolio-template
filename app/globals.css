@@ -23,12 +23,12 @@
     position: absolute;
     top: 0;
     left: 0;
-    right: 0;
+    right: -40%;
     height: 120vh;
     z-index: -1;
     pointer-events: none;
     background: radial-gradient(
-      ellipse 55% 60% at 76% 38%,
+      ellipse 39% 60% at 54% 38%,
       rgba(31, 95, 191, 0.13),
       rgba(31, 95, 191, 0.05) 45%,
       transparent 72%
@@ -55,7 +55,7 @@
 /* Site movement */
 @keyframes glow-drift {
   from { transform: translateX(0); }
-  to { transform: translateX(-32%); }
+  to { transform: translateX(-23%); }
 }
 @keyframes motif-playhead {
   from { transform: translateX(0); }
