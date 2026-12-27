@@ -1,5 +1,6 @@
 import MetalBackground from "@/components/atoms/MetalBackground";
 import About from "@/components/organisms/About";
+import ChromeStory from "@/components/organisms/ChromeStory";
 import Clients from "@/components/organisms/Clients";
 import Contact from "@/components/organisms/Contact";
 import Approach from "@/components/organisms/Approach";
@@ -12,7 +13,11 @@ export default function Home() {
     <>
       <MetalBackground />
       <Header />
-      <Services />
+      <ChromeStory />
+      {/* Visitors who turn motion off get the still version instead. */}
+      <div className="hidden motion-reduce:block">
+        <Services />
+      </div>
       <Clients />
       <About />
       <Approach />

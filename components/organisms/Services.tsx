@@ -22,7 +22,7 @@ const services = [
 export default function Services() {
   return (
     // Plain CSS entrance here, so the top of the page never waits for scripts.
-    <div id="Services" className="px-4 py-14 md:py-32">
+    <div className="px-4 py-14 md:py-32">
       {/* Small intro: left edge lines up with the cards below. */}
       <h1 className="rise mb-10 max-w-5xl font-tech text-[25px] leading-[1.3] md:-mt-14 md:mb-14 md:text-[40px]">
         I find leads for businesses, edit videos, and automate the work in between.
