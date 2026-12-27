@@ -14,7 +14,7 @@
     overflow-x: clip;
   }
   body {
-    @apply bg-white font-grotesk text-black;
+    @apply bg-night font-grotesk text-black;
     position: relative;
     overflow-x: clip;
   }
@@ -26,20 +26,10 @@
     z-index: -1;
     pointer-events: none;
     background:
-      linear-gradient(
-        112deg,
-        #d3e5f8 0%,
-        #edf6ff 13%,
-        #ffffff 21%,
-        #dcebfb 21.6%,
-        #cbe0f6 36%,
-        #e9f4ff 47%,
-        #ffffff 58%,
-        #e2effc 58.6%,
-        #c6ddf5 74%,
-        #e4f1fe 88%,
-        #f8fcff 100%
-      );
+      url("/brand/satin.svg") center / 100% 100% no-repeat,
+      radial-gradient(90% 60% at 0% 0%, #34377a 0%, transparent 60%),
+      radial-gradient(80% 60% at 100% 100%, #2a2d66 0%, transparent 60%),
+      linear-gradient(160deg, #15172f 0%, #0a0b16 55%, #1b1e42 100%);
   }
   h1,
   h2,

@@ -21,8 +21,8 @@ export default function Home() {
       <Clients />
       <About />
       <Approach />
-      {/* 60-30-10: pale chrome 60, deep navy 30 (here and in Clients), bright blue 10. */}
-      <div className="bg-black">
+      {/* 60-30-10: dark indigo 60, deep night 30 (here and in Clients), bright blue 10. */}
+      <div className="bg-night">
         <Contact />
         <Footer />
       </div>

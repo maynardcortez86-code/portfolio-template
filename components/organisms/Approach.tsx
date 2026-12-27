@@ -30,7 +30,7 @@ export default function Approach() {
       <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
         {steps.map((s) => (
           <div key={s.n} className="border-t border-black pt-4">
-            <p className={`text-sm ${s.n === "04" ? "text-red" : "text-accent"}`}>{s.n}</p>
+            <p className={`text-sm ${s.n === "04" ? "text-rose" : "text-accent"}`}>{s.n}</p>
             <p className="pb-2 pt-3 font-tech text-xl">{s.title}</p>
             <p className="text-base text-muted">{s.text}</p>
           </div>

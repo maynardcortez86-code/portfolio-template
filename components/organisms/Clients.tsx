@@ -65,7 +65,7 @@ export default function Clients() {
       ref={box}
       id="Clients"
       style={still ? undefined : { clipPath }}
-      className="relative bg-black px-4 pb-14 pt-24 md:pb-32 md:pt-40"
+      className="relative bg-night px-4 pb-14 pt-24 md:pb-32 md:pt-40"
     >
       <h2 className="text-white">Who I work with</h2>
       <div className="-mt-2 mb-7 flex flex-wrap gap-x-3 gap-y-2" role="group" aria-label="Choose a type of client">
@@ -80,7 +80,7 @@ export default function Clients() {
           </button>
         ))}
       </div>
-      <div className="chamfer grid bg-[#123463] lg:grid-cols-[1.5fr_1fr]">
+      <div className="chamfer glass-panel grid lg:grid-cols-[1.5fr_1fr]">
         {/* All photos stay loaded, so switching is a clean fade. */}
         <div className="relative aspect-[4/3] overflow-hidden bg-[#1B2430] md:aspect-[16/9] lg:aspect-auto lg:min-h-[520px]">
           {photos.map((p) => (

@@ -1,7 +1,7 @@
 export const CloseIcon = () => {
   return (
     <svg
-      fill="#14233B"
+      fill="#E6E8FF"
       xmlns="http://www.w3.org/2000/svg"
       x="0px"
       y="0px"
@@ -19,7 +19,7 @@ export const CloseIcon = () => {
 export const HamburgerIcon = () => {
   return (
     <svg
-      fill="#14233B"
+      fill="#E6E8FF"
       xmlns="http://www.w3.org/2000/svg"
       x="0px"
       y="0px"

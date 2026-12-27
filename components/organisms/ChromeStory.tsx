@@ -361,7 +361,7 @@ export default function ChromeStory() {
                 style={{ transitionDelay: i === beat ? `${250 + j * 160}ms` : "0ms" }}
                 className={`pointer-events-none absolute px-4 py-2 font-tech text-xs transition-[opacity,transform] duration-500 ease-out md:px-5 md:py-3 md:text-sm ${
                   ["left-4 top-[22%] lg:left-[9%]", "right-4 top-[17%] lg:right-[6%]", "bottom-[10%] left-4 lg:bottom-[20%] lg:left-[13%]"][j]
-                } ${j === 2 ? "bg-red text-white" : "bg-black text-white"} ${
+                } ${j === 2 ? "bg-red text-white" : "bg-night text-white"} ${
                   i === beat ? "opacity-100" : `opacity-0 ${j === 1 ? "-translate-x-16" : "translate-x-16"}`
                 }`}
               >

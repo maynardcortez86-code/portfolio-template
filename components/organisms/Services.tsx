@@ -31,7 +31,7 @@ export default function Services() {
       <div className="grid gap-5 md:grid-cols-[1.7fr_1.15fr_1fr]">
         {services.map(({ title, text, kind }, i) => (
           <div key={title} className="rise" style={{ animationDelay: `${0.15 + i * 0.12}s` }}>
-            <div className="chamfer h-[300px] bg-[#CFE5FB] md:h-[400px] lg:h-[460px]">
+            <div className="chamfer h-[300px] glass-panel md:h-[400px] lg:h-[460px]">
               <ChromeStage kind={kind} />
             </div>
             <h3 className="pb-2 pt-5 font-tech text-lg leading-tight">{title}</h3>

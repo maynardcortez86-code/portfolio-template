@@ -96,7 +96,7 @@ export default function TeamMap() {
                 <ul className="grid gap-2">{pile.filter((t) => t.auto).map(chip)}</ul>
               </div>
               <div>
-                <p className="pb-3 font-tech text-sm text-red">Your people keep</p>
+                <p className="pb-3 font-tech text-sm text-rose">Your people keep</p>
                 <ul className="grid gap-2">{pile.filter((t) => !t.auto).map(chip)}</ul>
               </div>
             </div>
