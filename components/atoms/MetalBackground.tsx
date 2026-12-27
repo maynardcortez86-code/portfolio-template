@@ -17,7 +17,7 @@ float h(vec2 p){
 }
 vec3 metal(float m){
   float f=fract(m);
-  vec3 a=vec3(.775,.868,.962), b=vec3(.925,.962,1.), c=vec3(1.);
+  vec3 a=vec3(.768,.882,.945), b=vec3(.925,.962,1.), c=vec3(1.);
   vec3 k=mix(a,b,smoothstep(.0,.42,f));
   k=mix(k,c,smoothstep(.40,.78,f));
   k=mix(k,vec3(.878,.932,.985),smoothstep(.80,.815,f));
@@ -31,7 +31,7 @@ void main(){
   vec3 col=metal(m+in_*.13);
   vec2 l=normalize(vec2(-.6,.8)+uL.y*vec2(1.2,0.));
   float s=dot(g,l);
-  col+=vec3(.55,.42,.26)*max(s,0.);
+  col+=vec3(.55,.40,.34)*max(s,0.);
   col-=vec3(.50,.30,.12)*max(-s,0.);
   gl_FragColor=vec4(clamp(col,vec3(.62,.77,.92),vec3(1.)),1.);
 }`;

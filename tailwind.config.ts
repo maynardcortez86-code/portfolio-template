@@ -13,8 +13,8 @@ module.exports = {
       white: "#EFF6FD", // page background, pale ice blue
       gray: "#A9C6E6", // borders
       muted: "#38537B", // secondary text
-      orange: "#0B5CDB", // blue for fills (token name kept from template)
-      accent: "#0B5CDB", // blue for labels and links
+      orange: "#85CED1", // Aqua Splash, highlight fills (token name kept from template). Use dark text on it.
+      accent: "#17656E", // deep aqua for small text on the pale background
     },
     extend: {
       fontFamily: {
