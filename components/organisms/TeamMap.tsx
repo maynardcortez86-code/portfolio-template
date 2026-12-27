@@ -65,7 +65,7 @@ export default function TeamMap() {
       layoutId={reduce ? undefined : t.label}
       transition={{ type: "spring", stiffness: 210, damping: 26 }}
       className={`glass px-4 py-3 transition-colors duration-500 ${
-        sorted ? (t.auto ? "glass-blue" : "glass-red") : "text-black"
+        sorted ? (t.auto ? "glass-blue" : "glass-red") : ""
       }`}
     >
       <span>{t.label}</span>
