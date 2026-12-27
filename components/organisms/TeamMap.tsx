@@ -67,7 +67,7 @@ export default function TeamMap() {
       className={`px-4 py-3 transition-colors duration-500 ${
         sorted
           ? t.auto
-            ? "bg-orange text-black"
+            ? "bg-orange text-white"
             : "bg-[#CFE2F7] text-black"
           : "bg-[#D3E4F6] text-black"
       }`}

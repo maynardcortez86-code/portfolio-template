@@ -44,7 +44,7 @@ export default function About() {
                       key={t}
                       className={`rounded-sm border px-3 py-1 text-sm ${
                         featured.includes(t)
-                          ? "border-orange bg-orange font-medium text-black"
+                          ? "border-orange bg-orange font-medium text-white"
                           : "border-black"
                       }`}
                     >

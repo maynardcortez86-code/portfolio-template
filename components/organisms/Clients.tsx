@@ -56,7 +56,7 @@ export default function Clients() {
             onClick={() => setActive(i)}
             aria-pressed={i === active}
             className={`border px-4 py-3 font-tech text-sm transition-colors ${
-              i === active ? "border-orange bg-orange text-black" : "border-[#5F7FAE] text-white hover:border-white"
+              i === active ? "border-orange bg-orange text-white" : "border-[#5F7FAE] text-white hover:border-white"
             }`}
           >
             {x.name}
@@ -84,7 +84,7 @@ export default function Clients() {
           <dl className="grid gap-5">
             {c.offers.map((o, i) => (
               <div key={labels[i]} className="border-t border-[#3B5C8C] pt-4">
-                <dt className="pb-1 text-sm text-[#85CED1]">{labels[i]}</dt>
+                <dt className="pb-1 text-sm text-[#8CC4FF]">{labels[i]}</dt>
                 <dd className="text-lg leading-snug text-white">{o}</dd>
               </div>
             ))}

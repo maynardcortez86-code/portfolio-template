@@ -52,15 +52,15 @@ vec3 tint(float r,float g,float b){
   vec3 v=clamp(vec3(r,g,b),0.,1.06);
   vec3 lo=vec3(.01,.12,.42), hi=vec3(.93,.975,1.);
   vec3 c=mix(lo,hi,v);
-  return mix(c,vec3(.40,.80,.84),.68*(1.-abs(2.*clamp(v.g,0.,1.)-1.)));
+  return mix(c,vec3(.36,.70,1.),.55*(1.-abs(2.*clamp(v.g,0.,1.)-1.)));
 }
 vec3 back(vec2 u){
   float m=u.x*.42+u.y;
-  vec3 c=mix(vec3(.67,.86,.91),vec3(.90,.96,1.),smoothstep(-1.2,1.1,m));
+  vec3 c=mix(vec3(.70,.84,.97),vec3(.90,.96,1.),smoothstep(-1.2,1.1,m));
   c=mix(c,vec3(.985,.995,1.),.75*smoothstep(.10,.16,m)*smoothstep(.62,.20,m));
-  c=mix(c,vec3(.56,.82,.86),.45*smoothstep(-.62,-.56,m)*smoothstep(-.05,-.50,m));
+  c=mix(c,vec3(.60,.78,.95),.45*smoothstep(-.62,-.56,m)*smoothstep(-.05,-.50,m));
   float s=length((u-vec2(0.,-.86))*vec2(.85,4.6));
-  return mix(c,vec3(.25,.58,.68),.5*smoothstep(1.,.0,s));
+  return mix(c,vec3(.36,.60,.88),.5*smoothstep(1.,.0,s));
 }
 void main(){
   vec2 u=(2.*gl_FragCoord.xy-uR)/min(uR.x,uR.y);
@@ -78,7 +78,7 @@ void main(){
     vec3 r=reflect(rd,n);
     vec3 c=tint(sky(r,-.032),sky(r,0.),sky(r,.032));
     float f=pow(1.-max(dot(-rd,n),0.),3.);
-    c=mix(c,vec3(.70,.93,.94),f*.6);
+    c=mix(c,vec3(.72,.89,1.),f*.55);
     col=mix(c,col,hit?0.:smoothstep(0.,px,near));
   }
   gl_FragColor=vec4(col,1.);
