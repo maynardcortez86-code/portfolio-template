@@ -65,15 +65,15 @@ vec3 back(vec2 u){
 void main(){
   vec2 u=(2.*gl_FragCoord.xy-uR)/min(uR.x,uR.y);
   vec3 col=back(vec2(u.x,(2.*gl_FragCoord.y-uR.y)/uR.y)), ro=vec3(0.,0.,5.2), rd=normalize(vec3(u*vec2(1.),-3.6));
-  float px=1.6/(min(uR.x,uR.y)*1.8), t=3.4, near=1.; bool hit=false;
-  for(int i=0;i<64;i++){
+  float px=1.6/(min(uR.x,uR.y)*1.8), t=3.4, near=1., tn=3.4; bool hit=false;
+  for(int i=0;i<90;i++){
     float d=map(ro+rd*t);
-    near=min(near,d/t);
-    if(d<.0012){ hit=true; break; }
+    if(d/t<near){ near=d/t; tn=t; }
+    if(d<.0006){ hit=true; break; }
     t+=d; if(t>7.2) break;
   }
   if(hit || near<px){
-    vec3 p=ro+rd*t; vec2 e=vec2(.002,0.);
+    vec3 p=ro+rd*(hit?t:tn); vec2 e=vec2(.002,0.);
     vec3 n=normalize(vec3(map(p+e.xyy)-map(p-e.xyy),map(p+e.yxy)-map(p-e.yxy),map(p+e.yyx)-map(p-e.yyx)));
     vec3 r=reflect(rd,n);
     vec3 c=tint(sky(r,-.032),sky(r,0.),sky(r,.032));
