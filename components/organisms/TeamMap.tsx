@@ -64,15 +64,11 @@ export default function TeamMap() {
       key={t.label}
       layoutId={reduce ? undefined : t.label}
       transition={{ type: "spring", stiffness: 210, damping: 26 }}
-      className={`px-4 py-3 transition-colors duration-500 ${
-        sorted
-          ? t.auto
-            ? "bg-orange text-white"
-            : "bg-[#FADADD] text-black"
-          : "bg-[#D3E4F6] text-black"
+      className={`glass px-4 py-3 transition-colors duration-500 ${
+        sorted ? (t.auto ? "glass-blue" : "glass-red") : "text-black"
       }`}
     >
-      {t.label}
+      <span>{t.label}</span>
     </motion.li>
   );
 
@@ -91,7 +87,7 @@ export default function TeamMap() {
         ))}
       </div>
 
-      <div className="chamfer min-h-[420px] bg-[#FFFFFF]/80 p-5 md:min-h-[330px] md:p-8" aria-live="polite">
+      <div className="chamfer glass-panel min-h-[420px] p-5 md:min-h-[330px] md:p-8" aria-live="polite">
         <LayoutGroup key={team.name}>
           {sorted ? (
             <div className="grid gap-6 md:grid-cols-2">
