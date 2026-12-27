@@ -1,5 +1,6 @@
 import MetalBackground from "@/components/atoms/MetalBackground";
 import About from "@/components/organisms/About";
+import Clients from "@/components/organisms/Clients";
 import Contact from "@/components/organisms/Contact";
 import Approach from "@/components/organisms/Approach";
 import Footer from "@/components/organisms/Footer";
@@ -12,6 +13,7 @@ export default function Home() {
       <MetalBackground />
       <Header />
       <Services />
+      <Clients />
       <About />
       <Approach />
       <Contact />

@@ -95,7 +95,7 @@ export default function TeamMap() {
         ))}
       </div>
 
-      <div className="chamfer min-h-[420px] bg-[#FFFFFF]/60 p-5 md:min-h-[330px] md:p-8" aria-live="polite">
+      <div className="chamfer min-h-[420px] bg-[#FFFFFF]/80 p-5 md:min-h-[330px] md:p-8" aria-live="polite">
         <LayoutGroup key={team.name}>
           {sorted ? (
             <div className="grid gap-6 md:grid-cols-2">

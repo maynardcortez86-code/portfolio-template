@@ -1,0 +1,96 @@
+"use client";
+import { useState } from "react";
+
+// One entry per type of client. Change the text here.
+// photo: a file in public/looks. focus: which part of the photo stays in view when it is cropped.
+const clients = [
+  {
+    name: "Business",
+    who: "Corporate teams, coaching firms, real estate, HR and recruitment.",
+    photo: "business",
+    focus: "52% 30%",
+    offers: ["A checked list of companies that fit", "Company stories and explainers", "Follow-ups and reports on autopilot"],
+  },
+  {
+    name: "Industry",
+    who: "Manufacturers, suppliers, maintenance teams and auto shops.",
+    photo: "industry",
+    focus: "51% 30%",
+    offers: ["Companies that need your service", "Product and service explainers", "Inquiries sorted, reminders sent"],
+  },
+  {
+    name: "Blogs and creators",
+    who: "Bloggers, vloggers and small brands.",
+    photo: "creator",
+    focus: "62% 30%",
+    offers: ["Brands and sponsors to pitch", "Long videos cut into captioned shorts", "Posts scheduled to every channel"],
+  },
+  {
+    name: "Gaming",
+    who: "Streamers, esports teams and gaming communities.",
+    photo: "creator",
+    focus: "62% 30%",
+    offers: ["Sponsors that back gaming", "Stream highlights and montages", "New clips shared with your community"],
+  },
+  {
+    name: "Sports",
+    who: "Clubs, leagues, gyms and teams.",
+    photo: "industry",
+    focus: "51% 30%",
+    offers: ["Local sponsors and new members", "Game highlights and player features", "Sign-ups, schedules and reminders"],
+  },
+];
+const labels = ["Leads", "Video", "Automation"];
+const photos = ["business", "industry", "creator"];
+
+export default function Clients() {
+  const [active, setActive] = useState(0);
+  const c = clients[active];
+  return (
+    <div id="Clients" className="border-t border-gray px-4 py-14 md:py-32">
+      <h2>Who I work with</h2>
+      <div className="-mt-2 mb-6 flex flex-wrap gap-2" role="group" aria-label="Choose a type of client">
+        {clients.map((x, i) => (
+          <button
+            key={x.name}
+            onClick={() => setActive(i)}
+            aria-pressed={i === active}
+            className={`border border-black px-4 py-3 font-tech text-sm transition-colors ${
+              i === active ? "bg-black text-white" : "bg-[#FFFFFF]/60 hover:bg-[#FFFFFF]"
+            }`}
+          >
+            {x.name}
+          </button>
+        ))}
+      </div>
+      <div className="chamfer grid bg-[#FFFFFF]/80 lg:grid-cols-[1.5fr_1fr]">
+        {/* All photos stay loaded, so switching is a clean fade. */}
+        <div className="relative aspect-[4/3] overflow-hidden bg-[#1B2430] md:aspect-[16/9] lg:aspect-auto lg:min-h-[520px]">
+          {photos.map((p) => (
+            <img
+              key={p}
+              src={`/looks/${p}.jpg`}
+              alt={p === c.photo ? "Maynard Cortez" : ""}
+              style={{ objectPosition: clients.find((x) => x.photo === p)?.focus }}
+              className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-700 ease-out motion-reduce:transition-none ${
+                p === c.photo ? "scale-100 opacity-100" : "scale-105 opacity-0"
+              }`}
+            />
+          ))}
+        </div>
+        <div className="flex flex-col justify-center p-6 md:p-10" aria-live="polite">
+          <h3 className="pb-3 font-tech text-xl md:text-2xl">{c.name}</h3>
+          <p className="pb-8 text-muted">{c.who}</p>
+          <dl className="grid gap-5">
+            {c.offers.map((o, i) => (
+              <div key={labels[i]} className="border-t border-gray pt-4">
+                <dt className="pb-1 text-sm text-accent">{labels[i]}</dt>
+                <dd className="text-lg leading-snug">{o}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </div>
+  );
+}
