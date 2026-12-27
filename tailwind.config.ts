@@ -11,8 +11,8 @@ module.exports = {
       transparent: "transparent",
       black: "#0A2347", // main text, deep blue
       white: "#EFF6FD", // page background, pale ice blue
-      gray: "#BFD6EE", // borders
-      muted: "#46628A", // secondary text
+      gray: "#A9C6E6", // borders
+      muted: "#38537B", // secondary text
       orange: "#0B5CDB", // blue for fills (token name kept from template)
       accent: "#0B5CDB", // blue for labels and links
     },

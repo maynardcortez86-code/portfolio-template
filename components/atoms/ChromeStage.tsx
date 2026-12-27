@@ -28,19 +28,20 @@ float map(vec3 p){
     return min(max(w.x,w.y),0.)+length(max(w,0.))-.2;
   }
   if(uK<1.5){
-    float s=.5-.5*cos(uT*.9);
-    float d=min(length(p-vec3(-1.02,0.,0.))-.34,length(p-vec3(1.02,0.,0.))-.34);
-    d=smin(d,length(p)-.5,.3);
-    d=smin(d,cap(p,vec3(-1.02,0.,0.),vec3(1.02,0.,0.),.07),.22);
-    return smin(d,length(p-vec3(mix(-1.02,1.02,s),0.,0.))-.2,.28);
+    float s=.5-.5*cos(uT*.7);
+    float d=min(length(p-vec3(-1.02,0.,0.))-.33,length(p-vec3(1.02,0.,0.))-.33);
+    d=smin(d,length(p)-.5,.03);
+    d=smin(d,cap(p,vec3(-1.02,0.,0.),vec3(1.02,0.,0.),.085),.05);
+    vec3 q=p-vec3(mix(-1.02,1.02,s),0.,0.);
+    return min(d,length(vec2(length(q.yz)-.60,q.x))-.055);
   }
   vec3 q=p-vec3(-.16,.16,0.);
   float d=length(vec2(length(q.xy)-.66,q.z))-.15;
-  d=smin(d,cap(q,vec3(.6,-.6,0.),vec3(1.05,-1.05,0.),.17),.16);
+  d=smin(d,cap(q,vec3(.6,-.6,0.),vec3(1.05,-1.05,0.),.17),.05);
   return min(d,length(q)-.25);
 }
 float sky(vec3 d,float s){
-  float y=d.y+s+.12*sin(d.x*3.+uT*.25);
+  float y=d.y+s+.10*d.x;
   float v=mix(.62,1.,smoothstep(.02,.55,y));
   v=mix(v,.06,smoothstep(.10,.0,y)*smoothstep(-.42,-.02,y));
   v=mix(v,.78,smoothstep(-.18,-.75,y));
@@ -54,28 +55,31 @@ vec3 tint(float r,float g,float b){
   return mix(c,vec3(.36,.70,1.),.55*(1.-abs(2.*clamp(v.g,0.,1.)-1.)));
 }
 vec3 back(vec2 u){
-  vec3 c=mix(vec3(.745,.875,.985),vec3(.875,.945,1.),smoothstep(-1.,1.,u.y));
+  float m=u.x*.42+u.y;
+  vec3 c=mix(vec3(.70,.84,.97),vec3(.90,.96,1.),smoothstep(-1.2,1.1,m));
+  c=mix(c,vec3(.985,.995,1.),.75*smoothstep(.10,.16,m)*smoothstep(.62,.20,m));
+  c=mix(c,vec3(.60,.78,.95),.45*smoothstep(-.62,-.56,m)*smoothstep(-.05,-.50,m));
   float s=length((u-vec2(0.,-.86))*vec2(.85,4.6));
   return mix(c,vec3(.36,.60,.88),.5*smoothstep(1.,.0,s));
 }
 void main(){
   vec2 u=(2.*gl_FragCoord.xy-uR)/min(uR.x,uR.y);
   vec3 col=back(vec2(u.x,(2.*gl_FragCoord.y-uR.y)/uR.y)), ro=vec3(0.,0.,5.2), rd=normalize(vec3(u*vec2(1.),-3.6));
-  float t=3.4, near=1.; bool hit=false;
+  float px=1.6/(min(uR.x,uR.y)*1.8), t=3.4, near=1.; bool hit=false;
   for(int i=0;i<64;i++){
     float d=map(ro+rd*t);
     near=min(near,d/t);
     if(d<.0012){ hit=true; break; }
     t+=d; if(t>7.2) break;
   }
-  if(hit || near<.0016){
+  if(hit || near<px){
     vec3 p=ro+rd*t; vec2 e=vec2(.002,0.);
     vec3 n=normalize(vec3(map(p+e.xyy)-map(p-e.xyy),map(p+e.yxy)-map(p-e.yxy),map(p+e.yyx)-map(p-e.yyx)));
     vec3 r=reflect(rd,n);
     vec3 c=tint(sky(r,-.032),sky(r,0.),sky(r,.032));
     float f=pow(1.-max(dot(-rd,n),0.),3.);
     c=mix(c,vec3(.72,.89,1.),f*.55);
-    col=mix(c,col,hit?0.:smoothstep(0.,.0016,near));
+    col=mix(c,col,hit?0.:smoothstep(0.,px,near));
   }
   gl_FragColor=vec4(col,1.);
 }`;
@@ -117,8 +121,10 @@ function start() {
   };
   if (!still) window.addEventListener("pointermove", onMove, { passive: true });
 
+  // Draw at about twice the screen's pixels, then shrink: this keeps edges sharp.
+  const sharp = () => Math.min(Math.max((window.devicePixelRatio || 1) * 1.8, 2), 2.6);
   running = true;
-  let last = 0, frames = 0, slow = 0, scale = Math.min(window.devicePixelRatio || 1, 2);
+  let last = 0, frames = 0, slow = 0, scale = sharp();
   const stop = () => {
     running = false;
     window.removeEventListener("pointermove", onMove);
@@ -131,7 +137,7 @@ function start() {
     if (last && now - last > 70 && frames > 5) slow++;
     last = now;
     if (still && frames > 2) return;
-    if (slow > 12 && scale > 0.75) {
+    if (slow > 12 && scale > 0.9) {
       scale *= 0.7; // slower device: draw fewer pixels
       slow = 0;
     }
