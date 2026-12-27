@@ -28,20 +28,20 @@ const clients = [
   {
     name: "Gaming",
     who: "Streamers, esports teams and gaming communities.",
-    photo: "creator",
-    focus: "62% 6%",
+    photo: "gaming",
+    focus: "55% 12%",
     offers: ["Sponsors that back gaming", "Stream highlights and montages", "New clips shared with your community"],
   },
   {
     name: "Sports",
     who: "Clubs, leagues, gyms and teams.",
-    photo: "industry",
-    focus: "51% 6%",
+    photo: "sports",
+    focus: "45% 12%",
     offers: ["Local sponsors and new members", "Game highlights and player features", "Sign-ups, schedules and reminders"],
   },
 ];
 const labels = ["Leads", "Video", "Automation"];
-const photos = ["business", "industry", "creator"];
+const photos = clients.map((x) => x.photo);
 
 export default function Clients() {
   const [active, setActive] = useState(0);
