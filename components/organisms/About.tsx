@@ -31,21 +31,19 @@ export default function About() {
             Tools I use
           </p>
           <p className="pb-4 text-sm text-muted">
-            <span className="mr-2 inline-block h-3 w-3 bg-orange align-middle" />
+            <span className="btn3d btn3d-blue mr-2 inline-block h-3.5 w-3.5 align-middle [--up:2px]" style={{ borderRadius: 3 }} />
             Highly recommended
           </p>
           <div className="flex flex-col gap-4">
             {toolGroups.map((g) => (
               <div key={g.label}>
                 <p className="pb-2 text-sm text-muted">{g.label}</p>
-                <ul className="flex flex-wrap gap-2">
+                <ul className="flex flex-wrap gap-x-3 gap-y-1 [perspective:600px]">
                   {g.items.map((t) => (
                     <li
                       key={t}
-                      className={`rounded-sm border px-3 py-1 text-sm ${
-                        featured.includes(t)
-                          ? "border-orange bg-orange font-medium text-white"
-                          : "border-black"
+                      className={`btn3d px-4 py-1.5 text-sm [--up:4px] ${
+                        featured.includes(t) ? "btn3d-blue font-medium" : ""
                       }`}
                     >
                       {t}
