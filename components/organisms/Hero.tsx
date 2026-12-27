@@ -12,11 +12,11 @@ export default function Hero() {
         >
           <h1 className="max-w-4xl text-[40px] leading-[1.02] tracking-tight md:text-[48px] lg:text-[52px]">
             I edit{" "}
-            <span className="font-serif italic text-accent">videos</span>,
+            <span className="text-accent">videos</span>,
             build{" "}
-            <span className="font-serif italic text-accent">AI automations</span>,
+            <span className="text-accent">AI automations</span>,
             and find{" "}
-            <span className="font-serif italic text-accent">leads</span> for
+            <span className="text-accent">leads</span> for
             businesses.
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-snug text-muted md:text-lg">

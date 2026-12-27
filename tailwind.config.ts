@@ -9,17 +9,17 @@ module.exports = {
   theme: {
     colors: {
       transparent: "transparent",
-      black: "#14233B", // main text, deep navy
-      white: "#F6F8FB", // page background, soft cool white
-      gray: "#D3DBE6", // borders
-      muted: "#52607A", // secondary text
-      orange: "#1F5FBF", // blue for buttons and fills (token name kept from template)
-      accent: "#1F5FBF", // blue for accent words and labels
+      black: "#0A2347", // main text, deep blue
+      white: "#EFF6FD", // page background, pale ice blue
+      gray: "#BFD6EE", // borders
+      muted: "#46628A", // secondary text
+      orange: "#0B5CDB", // blue for fills (token name kept from template)
+      accent: "#0B5CDB", // blue for labels and links
     },
     extend: {
       fontFamily: {
         grotesk: ["var(--font-grotesk)", "sans-serif"],
-        serif: ["var(--font-serif)", "serif"],
+        tech: ["var(--font-tech)", "sans-serif"],
       },
     },
   },

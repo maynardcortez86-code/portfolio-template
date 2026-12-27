@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Instrument_Serif } from "next/font/google";
+import { Space_Grotesk, Michroma } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/atoms/SmoothScroll";
 
@@ -7,17 +7,16 @@ const grotesk = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-grotesk",
 });
-const serif = Instrument_Serif({
+const tech = Michroma({
   subsets: ["latin"],
   weight: "400",
-  style: "italic",
-  variable: "--font-serif",
+  variable: "--font-tech",
 });
 
 export const metadata: Metadata = {
-  title: "Maynard Cortez | Video editing, AI automation and lead generation",
+  title: "Maynard Cortez | Lead generation, video editing and n8n automation",
   description:
-    "Video editor, AI automation builder and lead-generation specialist based in Pasig City, Philippines.",
+    "Lead generation, video editing and n8n automation. Maynard Cortez, based in Pasig City, Philippines.",
 };
 
 export default function RootLayout({
@@ -27,7 +26,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${grotesk.variable} ${serif.variable} font-grotesk`}>
+      <body className={`${grotesk.variable} ${tech.variable} font-grotesk`}>
         <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>
