@@ -77,7 +77,7 @@ const FRAG = `#version 300 es
 precision highp float;
 uniform vec2 uR; uniform float uT; uniform vec2 uM; uniform float uA; uniform float uB; uniform float uF; uniform highp sampler2D uS;
 uniform float uD; uniform float uQ; uniform float uH; out vec4 outColor;
-vec2 gTint; // x: blue metal, y: red metal
+vec2 gTint; // x: forest green metal, y: red metal
 mat2 rot(float a){ float c=cos(a), s=sin(a); return mat2(c,-s,s,c); }
 float smin(float a,float b,float k){ float h=max(k-abs(a-b),0.)/k; return min(a,b)-h*h*k*.25; }
 float cap(vec3 p,vec3 a,vec3 b,float r){ vec3 q=p-a,d=b-a; return length(q-d*clamp(dot(q,d)/dot(d,d),0.,1.))-r; }
@@ -107,7 +107,7 @@ float shape(vec3 p,float k){
   } else if(k>2.5){
     vec2 l=logo(p.xy);
     float n=slab(l.x,p.z+.17,.10), c=slab(l.y,p.z-.17,.10);
-    gTint=c<n?vec2(0.,.86):vec2(1.,0.);         // N in blue chrome, C in red chrome
+    gTint=c<n?vec2(0.):vec2(1.,0.);              // N in forest green chrome, C in light blue chrome
     d=min(n,c);
   } else if(k<.5){
     vec3 q=p; q.x+=.14;
@@ -157,9 +157,9 @@ float sky(vec3 d,float s){
 }
 vec3 tint(float r,float g,float b){
   vec3 v=clamp(vec3(r,g,b),0.,1.06);
-  vec3 lo=vec3(.01,.15,.14), hi=vec3(.93,.985,.98);
+  vec3 lo=vec3(.02,.15,.28), hi=vec3(.93,.98,1.);
   vec3 c=mix(lo,hi,v);
-  return mix(c,vec3(.38,.84,.82),.55*(1.-abs(2.*clamp(v.g,0.,1.)-1.)));
+  return mix(c,vec3(.52,.82,1.),.55*(1.-abs(2.*clamp(v.g,0.,1.)-1.)));
 }
 void main(){
   vec2 u=(2.*gl_FragCoord.xy-uR)/min(uR.x,uR.y);
@@ -186,9 +186,9 @@ void main(){
       n=normalize(n);
       vec3 r=reflect(rd,n);
       vec3 c=tint(sky(r,-.032),sky(r,0.),sky(r,.032));
-      c=mix(c,c*vec3(.16,.82,.70)+vec3(0.,.04,.03),tn2.x*.85);
+      c=mix(c,c*vec3(.22,.66,.38)+vec3(0.,.03,.01),tn2.x*.85);
       c=mix(c,c*vec3(.98,.17,.26)+vec3(.10,0.,.01),tn2.y*.94);
-      c=mix(c,vec3(.75,.96,.95),pow(1.-max(dot(-rd,n),0.),3.)*.55*(1.-tn2.y*.75));
+      c=mix(c,vec3(.74,.92,1.),pow(1.-max(dot(-rd,n),0.),3.)*.55*(1.-tn2.y*.75));
       float al=hit?1.:1.-smoothstep(0.,px,near);
       o=vec4(c,1.)*al+o*(1.-al);
     }
@@ -347,7 +347,7 @@ export default function ChromeStory() {
             }`}
           />
           {plain && !hello && (
-            <img src="/brand/mark-teal-red.svg" alt="" className="absolute left-1/2 top-1/2 w-1/2 -translate-x-1/2 -translate-y-1/2" />
+            <img src="/brand/mark-green-blue.svg" alt="" className="absolute left-1/2 top-1/2 w-1/2 -translate-x-1/2 -translate-y-1/2" />
           )}
           <canvas
             ref={canvas}
