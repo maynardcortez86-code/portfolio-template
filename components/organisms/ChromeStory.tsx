@@ -157,9 +157,9 @@ float sky(vec3 d,float s){
 }
 vec3 tint(float r,float g,float b){
   vec3 v=clamp(vec3(r,g,b),0.,1.06);
-  vec3 lo=vec3(.01,.12,.42), hi=vec3(.93,.975,1.);
+  vec3 lo=vec3(.01,.15,.14), hi=vec3(.93,.985,.98);
   vec3 c=mix(lo,hi,v);
-  return mix(c,vec3(.36,.70,1.),.55*(1.-abs(2.*clamp(v.g,0.,1.)-1.)));
+  return mix(c,vec3(.38,.84,.82),.55*(1.-abs(2.*clamp(v.g,0.,1.)-1.)));
 }
 void main(){
   vec2 u=(2.*gl_FragCoord.xy-uR)/min(uR.x,uR.y);
@@ -186,9 +186,9 @@ void main(){
       n=normalize(n);
       vec3 r=reflect(rd,n);
       vec3 c=tint(sky(r,-.032),sky(r,0.),sky(r,.032));
-      c=mix(c,c*vec3(.22,.55,1.)+vec3(0.,.02,.06),tn2.x*.85);
+      c=mix(c,c*vec3(.16,.82,.70)+vec3(0.,.04,.03),tn2.x*.85);
       c=mix(c,c*vec3(.98,.17,.26)+vec3(.10,0.,.01),tn2.y*.94);
-      c=mix(c,vec3(.72,.89,1.),pow(1.-max(dot(-rd,n),0.),3.)*.55*(1.-tn2.y*.75));
+      c=mix(c,vec3(.75,.96,.95),pow(1.-max(dot(-rd,n),0.),3.)*.55*(1.-tn2.y*.75));
       float al=hit?1.:1.-smoothstep(0.,px,near);
       o=vec4(c,1.)*al+o*(1.-al);
     }
@@ -347,7 +347,7 @@ export default function ChromeStory() {
             }`}
           />
           {plain && !hello && (
-            <img src="/brand/mark-blue-red.svg" alt="" className="absolute left-1/2 top-1/2 w-1/2 -translate-x-1/2 -translate-y-1/2" />
+            <img src="/brand/mark-teal-red.svg" alt="" className="absolute left-1/2 top-1/2 w-1/2 -translate-x-1/2 -translate-y-1/2" />
           )}
           <canvas
             ref={canvas}

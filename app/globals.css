@@ -61,7 +61,7 @@
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 36px), calc(100% - 36px) 100%, 0 100%);
 }
 
-/* 3D chrome buttons. .btn3d is chrome; add .btn3d-blue (chosen) or .btn3d-red (contact).
+/* 3D chrome buttons. .btn3d is chrome; add .btn3d-blue (chosen, now teal chrome) or .btn3d-red (contact).
    They stand on a thick edge and sink when pressed. */
 @layer components {
   .btn3d {
@@ -85,10 +85,10 @@
     transition: transform 0.14s ease-out, box-shadow 0.14s ease-out, filter 0.14s ease-out;
   }
   .btn3d-blue {
-    --face: linear-gradient(180deg, #5fa0ff 0%, #1f6bf0 44%, #0a4fc4 50%, #0b5cdb 78%, #2f7bf5 100%);
-    --edge: #052f7d;
-    --shine: rgb(190 219 255 / 0.9);
-    --shade: rgb(2 28 82 / 0.5);
+    --face: linear-gradient(180deg, #6FE0CC 0%, #22A894 44%, #0B7A6C 50%, #14907F 78%, #3CBBA8 100%);
+    --edge: #064A41;
+    --shine: rgb(196 248 238 / 0.9);
+    --shade: rgb(2 50 44 / 0.5);
     color: #ffffff;
   }
   .btn3d-red {
