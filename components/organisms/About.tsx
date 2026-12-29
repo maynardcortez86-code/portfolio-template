@@ -27,11 +27,17 @@ export default function About() {
           </div>
         </div>
         <div>
-          <p className="text-lg leading-snug lg:text-xl">
-            I find and organize leads for companies, so they know who to talk
-            to next. I&apos;m also a video editor and scriptwriter with five
-            years of experience, based in Pasig City, Philippines. When you are
-            ready for the next step, I automate the repetitive work in n8n.
+          <p className="font-tech text-xl leading-snug lg:text-2xl">
+            Your next customers are already out there. I help you find them,
+            win their attention, and keep them coming back.
+          </p>
+          <p className="pt-5 text-lg leading-snug text-muted lg:text-xl">
+            I&apos;m Maynard, a digital marketer from Pasig City, Philippines. I
+            build lead lists of the companies that fit your business, so your
+            team knows exactly who to talk to. With five years of video editing
+            and scriptwriting behind me, I turn your story into videos people
+            watch to the end. Then I put the repetitive work on autopilot with
+            n8n, so you can spend your time on the people who matter.
           </p>
           <p className="pb-3 pt-10 text-sm uppercase text-muted">
             Tools I use
