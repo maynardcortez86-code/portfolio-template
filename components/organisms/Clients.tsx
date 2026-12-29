@@ -37,14 +37,14 @@ const clients = [
     name: "Gaming",
     who: "Streamers, esports teams and gaming communities.",
     photo: "gaming",
-    focus: "66% 10%",
+    focus: "34% 10%",
     offers: ["Sponsors that back gaming", "Stream highlights and montages", "New clips shared with your community"],
   },
   {
     name: "Sports",
     who: "Clubs, leagues, gyms and teams.",
     photo: "sports",
-    focus: "40% 4%",
+    focus: "60% 4%",
     offers: ["Appointments with sponsors and new members", "Game highlights and player features", "Bookings, schedules and reminders"],
   },
 ];
