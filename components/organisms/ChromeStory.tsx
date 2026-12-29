@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 
 // The opening: one chrome object that changes shape as you scroll.
 // Logo, then lead generation, video editing, n8n automation, then Maynard himself.
-// Change the words in BEATS. tags: small labels around the object; the last one is the result, in red.
+// Change the words in BEATS. tags: small labels around the object; the last one is the result, in the light blue accent.
 const BEATS: { shape: number; title: string; text: string; tags?: string[] }[] = [
   {
     shape: 3,
@@ -77,7 +77,7 @@ const FRAG = `#version 300 es
 precision highp float;
 uniform vec2 uR; uniform float uT; uniform vec2 uM; uniform float uA; uniform float uB; uniform float uF; uniform highp sampler2D uS;
 uniform float uD; uniform float uQ; uniform float uH; out vec4 outColor;
-vec2 gTint; // x: forest green metal, y: red metal
+vec2 gTint; // x: forest green metal, y: light blue accent metal
 mat2 rot(float a){ float c=cos(a), s=sin(a); return mat2(c,-s,s,c); }
 float smin(float a,float b,float k){ float h=max(k-abs(a-b),0.)/k; return min(a,b)-h*h*k*.25; }
 float cap(vec3 p,vec3 a,vec3 b,float r){ vec3 q=p-a,d=b-a; return length(q-d*clamp(dot(q,d)/dot(d,d),0.,1.))-r; }
@@ -187,7 +187,7 @@ void main(){
       vec3 r=reflect(rd,n);
       vec3 c=tint(sky(r,-.032),sky(r,0.),sky(r,.032));
       c=mix(c,c*vec3(.22,.66,.38)+vec3(0.,.03,.01),tn2.x*.85);
-      c=mix(c,c*vec3(.98,.17,.26)+vec3(.10,0.,.01),tn2.y*.94);
+      c=mix(c,c*vec3(.62,.88,1.)+vec3(.06,.10,.14),tn2.y*.94);
       c=mix(c,vec3(.74,.92,1.),pow(1.-max(dot(-rd,n),0.),3.)*.55*(1.-tn2.y*.75));
       float al=hit?1.:1.-smoothstep(0.,px,near);
       o=vec4(c,1.)*al+o*(1.-al);
@@ -361,7 +361,7 @@ export default function ChromeStory() {
                 style={{ transitionDelay: i === beat ? `${250 + j * 160}ms` : "0ms" }}
                 className={`pointer-events-none absolute px-4 py-2 font-tech text-xs transition-[opacity,transform] duration-500 ease-out md:px-5 md:py-3 md:text-sm ${
                   ["left-4 top-[22%] lg:left-[9%]", "right-4 top-[17%] lg:right-[6%]", "bottom-[10%] left-4 lg:bottom-[20%] lg:left-[13%]"][j]
-                } ${j === 2 ? "bg-red text-white" : "bg-night text-white"} ${
+                } ${j === 2 ? "bg-accent text-night" : "bg-night text-white"} ${
                   i === beat ? "opacity-100" : `opacity-0 ${j === 1 ? "-translate-x-16" : "translate-x-16"}`
                 }`}
               >
