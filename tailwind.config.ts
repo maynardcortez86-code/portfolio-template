@@ -9,15 +9,15 @@ module.exports = {
   theme: {
     colors: {
       transparent: "transparent",
-      black: "#ECEEFF", // main text: light lavender on the dark indigo page
-      white: "#F4F5FF", // near-white text on dark panels
-      night: "#0B0C1C", // deep indigo for panels and the page
-      gray: "#3D4178", // borders
-      muted: "#A8ADDA", // secondary text
-      orange: "#0B5CDB", // blue for fills (token name kept from template)
+      black: "#EDF7F1", // main text: soft white on the forest green page
+      white: "#F6FBF8", // near-white text on dark panels
+      night: "#0A1A12", // deep forest green for panels and the page
+      gray: "#2B5240", // borders
+      muted: "#A8C9B8", // secondary text
+      orange: "#1F78C8", // blue for fills (token name kept from template)
       red: "#D62839", // the human touch: results, people, contact. Use it sparingly
       rose: "#FF8F9B", // red for text on the dark page
-      accent: "#8DB0FF", // blue for labels and links
+      accent: "#9CD8FF", // blue for labels and links
     },
     extend: {
       fontFamily: {

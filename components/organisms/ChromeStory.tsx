@@ -166,7 +166,7 @@ void main(){
   vec3 ro=vec3(0.,0.,5.6), rd=normalize(vec3(u,-3.1));
   vec4 o=vec4(0.);
   float s=length((u-vec2(0.,-.80))*vec2(.95,5.));
-  o=vec4(vec3(.12,.34,.66),1.)*.34*smoothstep(1.,0.,s);
+  o=vec4(vec3(.14,.40,.30),1.)*.34*smoothstep(1.,0.,s);
   float b=dot(ro,rd), h=b*b-dot(ro,ro)+uH;
   if(h>0.){
     float hs=sqrt(max(h,0.)), t=-b-hs, end=-b+hs, px=1.6/(min(uR.x,uR.y)*1.55), near=1., tn=t; bool hit=false;

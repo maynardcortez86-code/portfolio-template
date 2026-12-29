@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
 
-// The page background: a dark indigo satin plate with the NC logo pressed into it.
+// The page background: a forest green satin plate with the NC logo pressed into it.
 // Light slides over it on scroll and mouse movement. It only draws when the light moves.
 // If this can't run, the plain metal background in globals.css shows instead.
 
@@ -17,10 +17,10 @@ float h(vec2 p){
 }
 vec3 metal(float m){
   float f=fract(m);
-  vec3 a=vec3(.045,.05,.11), b=vec3(.10,.11,.25), c=vec3(.20,.21,.44);
+  vec3 a=vec3(.035,.09,.06), b=vec3(.07,.19,.13), c=vec3(.13,.32,.22);
   vec3 k=mix(a,b,smoothstep(.0,.42,f));
   k=mix(k,c,smoothstep(.40,.78,f));
-  k=mix(k,vec3(.42,.43,.78),smoothstep(.80,.815,f));
+  k=mix(k,vec3(.40,.62,.78),smoothstep(.80,.815,f));
   return mix(k,a,smoothstep(.83,1.,f));
 }
 void main(){
@@ -31,9 +31,9 @@ void main(){
   vec3 col=metal(m+in_*.13);
   vec2 l=normalize(vec2(-.6,.8)+uL.y*vec2(1.2,0.));
   float s=dot(g,l);
-  col+=vec3(.40,.41,.75)*max(s,0.);
-  col-=vec3(.05,.05,.10)*max(-s,0.);
-  gl_FragColor=vec4(clamp(col,vec3(.03,.03,.07),vec3(.75,.76,.98)),1.);
+  col+=vec3(.42,.66,.86)*max(s,0.);
+  col-=vec3(.03,.06,.04)*max(-s,0.);
+  gl_FragColor=vec4(clamp(col,vec3(.02,.06,.04),vec3(.72,.86,.98)),1.);
 }`;
 
 export default function MetalBackground() {
