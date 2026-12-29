@@ -114,7 +114,8 @@ float shape(vec3 p,float k){
     vec2 w=vec2(tri(vec2(q.y,q.x),.62),abs(q.z)-.16);
     d=min(max(w.x,w.y),0.)+length(max(w,0.))-.2;
     float rec=length(p-vec3(.86,.78,0.))-.17;   // the record light
-    if(rec<d) gTint.y=1.;
+    gTint=vec2(1.,0.);                          // play button in forest green chrome
+    if(rec<d) gTint=vec2(0.,1.);                // record light in light blue
     d=min(d,rec);
   } else if(k<1.5){
     float s=.5-.5*cos(uT*.7);
@@ -123,14 +124,16 @@ float shape(vec3 p,float k){
     d=smin(d,cap(p,vec3(-1.02,0.,0.),vec3(1.02,0.,0.),.085),.05);
     vec3 q=p-vec3(mix(-1.02,1.02,s),0.,0.);
     float ring=length(vec2(length(q.yz)-.60,q.x))-.06;
-    if(ring<d) gTint.y=1.;
+    gTint=vec2(1.,0.);                          // automation piece in forest green chrome
+    if(ring<d) gTint=vec2(0.,1.);               // moving ring in light blue
     d=min(d,ring);
   } else {
     vec3 q=p-vec3(-.16,.16,0.);
     d=length(vec2(length(q.xy)-.66,q.z))-.15;
     d=smin(d,cap(q,vec3(.6,-.6,0.),vec3(1.05,-1.05,0.),.17),.05);
     float ball=length(q)-.25;
-    if(ball<d) gTint.y=1.;
+    gTint=vec2(1.,0.);                          // magnifier in forest green chrome
+    if(ball<d) gTint=vec2(0.,1.);               // lens bead in light blue
     d=min(d,ball);
   }
   return d;

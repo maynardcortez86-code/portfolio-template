@@ -2,11 +2,12 @@
 import { useEffect, useRef } from "react";
 
 // Three chrome objects drawn live. One shared renderer paints every card,
-// so the page stays light. Cards show a plain light blue panel if it can't run.
+// so the page stays light. Cards show a plain forest green panel if it can't run.
 
 const FRAG = `
 precision highp float;
 uniform vec2 uR; uniform float uT; uniform float uK; uniform vec2 uM;
+float gG; // 1: forest green chrome, 0: light blue chrome
 
 mat2 rot(float a){ float c=cos(a), s=sin(a); return mat2(c,-s,s,c); }
 float smin(float a,float b,float k){ float h=max(k-abs(a-b),0.)/k; return min(a,b)-h*h*k*.25; }
@@ -25,6 +26,7 @@ float map(vec3 p){
     p.x+=.14;
     float d=tri(vec2(p.y,p.x),.62);
     vec2 w=vec2(d,abs(p.z)-.16);
+    gG=1.;
     return min(max(w.x,w.y),0.)+length(max(w,0.))-.2;
   }
   if(uK<1.5){
@@ -33,12 +35,16 @@ float map(vec3 p){
     d=smin(d,length(p)-.5,.03);
     d=smin(d,cap(p,vec3(-1.02,0.,0.),vec3(1.02,0.,0.),.085),.05);
     vec3 q=p-vec3(mix(-1.02,1.02,s),0.,0.);
-    return min(d,length(vec2(length(q.yz)-.60,q.x))-.055);
+    float ring=length(vec2(length(q.yz)-.60,q.x))-.055;
+    gG=ring<d?0.:1.;
+    return min(d,ring);
   }
   vec3 q=p-vec3(-.16,.16,0.);
   float d=length(vec2(length(q.xy)-.66,q.z))-.15;
   d=smin(d,cap(q,vec3(.6,-.6,0.),vec3(1.05,-1.05,0.),.17),.05);
-  return min(d,length(q)-.25);
+  float ball=length(q)-.25;
+  gG=ball<d?0.:1.;
+  return min(d,ball);
 }
 float sky(vec3 d,float s){
   float y=d.y+s+.10*d.x;
@@ -56,11 +62,11 @@ vec3 tint(float r,float g,float b){
 }
 vec3 back(vec2 u){
   float m=u.x*.42+u.y;
-  vec3 c=mix(vec3(.70,.84,.97),vec3(.90,.96,1.),smoothstep(-1.2,1.1,m));
-  c=mix(c,vec3(.985,.995,1.),.75*smoothstep(.10,.16,m)*smoothstep(.62,.20,m));
-  c=mix(c,vec3(.60,.78,.95),.45*smoothstep(-.62,-.56,m)*smoothstep(-.05,-.50,m));
+  vec3 c=mix(vec3(.06,.16,.11),vec3(.12,.27,.19),smoothstep(-1.2,1.1,m));
+  c=mix(c,vec3(.20,.38,.28),.75*smoothstep(.10,.16,m)*smoothstep(.62,.20,m));
+  c=mix(c,vec3(.05,.13,.09),.45*smoothstep(-.62,-.56,m)*smoothstep(-.05,-.50,m));
   float s=length((u-vec2(0.,-.86))*vec2(.85,4.6));
-  return mix(c,vec3(.36,.60,.88),.5*smoothstep(1.,.0,s));
+  return mix(c,vec3(.30,.55,.70),.5*smoothstep(1.,.0,s));
 }
 void main(){
   vec2 u=(2.*gl_FragCoord.xy-uR)/min(uR.x,uR.y);
@@ -76,7 +82,9 @@ void main(){
     vec3 p=ro+rd*(hit?t:tn); vec2 e=vec2(.002,0.);
     vec3 n=normalize(vec3(map(p+e.xyy)-map(p-e.xyy),map(p+e.yxy)-map(p-e.yxy),map(p+e.yyx)-map(p-e.yyx)));
     vec3 r=reflect(rd,n);
+    map(p);
     vec3 c=tint(sky(r,-.032),sky(r,0.),sky(r,.032));
+    c=mix(c,c*vec3(.22,.66,.38)+vec3(0.,.03,.01),gG*.85);
     float f=pow(1.-max(dot(-rd,n),0.),3.);
     c=mix(c,vec3(.74,.92,1.),f*.55);
     col=mix(c,col,hit?0.:smoothstep(0.,px,near));
