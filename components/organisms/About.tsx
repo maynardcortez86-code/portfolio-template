@@ -13,12 +13,18 @@ export default function About() {
     <Container id={"About"}>
       <h2>About me</h2>
       <div className="grid items-start gap-10 md:grid-cols-2">
-        <div className="relative aspect-[3/4] w-full max-w-md overflow-hidden chamfer">
-          <img
-            src="/brand/image.jpg"
-            alt="Portrait of Maynard Cortez"
-            className="absolute inset-0 h-full w-full object-cover object-top"
-          />
+        {/* Raised photo: deep shadow, light blue chrome rim, and a soft gloss on top. */}
+        <div className="photo-pop w-full max-w-md">
+          <div className="photo-rim chamfer">
+            <div className="relative aspect-[3/4] w-full overflow-hidden chamfer">
+              <img
+                src="/brand/image.jpg"
+                alt="Portrait of Maynard Cortez"
+                className="absolute inset-0 h-full w-full object-cover object-top"
+              />
+              <div aria-hidden="true" className="photo-gloss absolute inset-0" />
+            </div>
+          </div>
         </div>
         <div>
           <p className="text-lg leading-snug lg:text-xl">
