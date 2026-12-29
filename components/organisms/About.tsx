@@ -35,8 +35,8 @@ export default function About() {
             I&apos;m Maynard, a digital marketer from Pasig City, Philippines. I
             build lead lists of the companies that fit your business, so your
             team knows exactly who to talk to. With five years of video editing
-            and scriptwriting behind me, I turn your story into videos people
-            watch to the end. Then I put the repetitive work on autopilot with
+            and scriptwriting behind me, I turn your story into videos built
+            to hold attention. Then I put the repetitive work on autopilot with
             n8n, so you can spend your time on the people who matter.
           </p>
           <p className="pb-3 pt-10 text-sm uppercase text-muted">
